@@ -207,8 +207,8 @@ const heroLabels = JSON.stringify({
       ctx.restore();
 
       if (!paused && !dragging) {
-        // Slow, calm rotation.
-        yaw += (drawW / 360) * 5 * (1 / 60);
+        // Calm but visible auto-rotation.
+        yaw += (drawW / 360) * 8 * (1 / 60);
       }
       if (!paused || dragging) {
         raf = requestAnimationFrame(draw);
@@ -244,7 +244,7 @@ const heroLabels = JSON.stringify({
       loaded = true;
       setFallbackVisible(false);
       canvas.style.cursor = 'grab';
-      if (status) status.textContent = `${label} panorama loaded.`;
+      if (status) status.textContent = 'Panorama view loaded.';
       requestFrame();
     };
     img.onerror = () => {
@@ -426,7 +426,7 @@ const heroLabels = JSON.stringify({
     text-align: center;
   }
   @media (max-width: 720px) {
-    .hero-media { min-height: 100vh; min-height: 100svh; min-height: 100dvh; height: 100dvh; }
+    .hero-media { min-height: 100vh; min-height: 100dvh; }
     .hero-content {
       padding: 96px 20px 112px;
       margin-left: 0;
