@@ -1,29 +1,29 @@
 :root {
-  /* Warm paper / storybook palette */
-  --paper: #fbf6ef;
-  --paper-warm: #f5ecdf;
-  --paper-deep: #efe2cc;
-  --ink: #3b2f2a;
-  --ink-soft: #5c4d45;
-  --ink-muted: #6f625a;
-  --forest: #4f6a4a;
-  --forest-dark: #3f5a3c;
-  --terracotta: #c86b4f;
-  --terracotta-dark: #ad563d;
-  --sun: #e6b86a;
-  --sun-soft: #f3d9a6;
-  --sky: #dbe8e3;
-  --line: #dccfb8;
-  --line-soft: #e8dcc8;
-  --white: #fffdf9;
+  /* Palette tuned to the SBGS logo (warm peach, dark brown, soft cream) */
+  --paper: #fbf7f3;
+  --paper-warm: #f6efe8;
+  --paper-deep: #efe3d6;
+  --ink: #2f2522;
+  --ink-soft: #5a4a44;
+  --ink-muted: #72645d;
+  --forest: #7a5a45;       /* warm brown (logo-aligned) */
+  --forest-dark: #5a3d2d;  /* deep brown */
+  --terracotta: #d89a78;   /* peach/terracotta from logo */
+  --terracotta-dark: #bf7a5a;
+  --sun: #efc7aa;
+  --sun-soft: #f7e1d2;
+  --sky: #efe7df;
+  --line: #e2d3c6;
+  --line-soft: #eaded2;
+  --white: #fffaf8;
 
   --radius-sm: 8px;
   --radius: 16px;
   --radius-lg: 28px;
   --radius-pill: 999px;
 
-  --shadow: 0 8px 24px rgba(59, 47, 42, 0.08);
-  --shadow-soft: 0 4px 12px rgba(59, 47, 42, 0.06);
+  --shadow: 0 8px 24px rgba(47, 37, 34, 0.08);
+  --shadow-soft: 0 4px 12px rgba(47, 37, 34, 0.06);
 
   --font-display: 'Fraunces', 'Noto Serif Devanagari', 'Noto Serif Kannada', Georgia, serif;
   --font-body: 'Source Sans 3', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;

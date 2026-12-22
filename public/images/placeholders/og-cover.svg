@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Bhootnath near Belagavi">
   <defs>
     <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#d7a86a"/>
-      <stop offset="50%" stop-color="#efcf9a"/>
-      <stop offset="100%" stop-color="#f6ebd8"/>
+      <stop offset="0%" stop-color="#d9a07a"/>
+      <stop offset="50%" stop-color="#f0d2be"/>
+      <stop offset="100%" stop-color="#fbf2ea"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#s)"/>
-  <circle cx="900" cy="180" r="58" fill="#f2c97a" opacity="0.9"/>
-  <path d="M0 360 C 140 320, 260 290, 420 330 C 560 365, 700 290, 840 320 C 980 350, 1080 300, 1200 330 L 1200 630 L 0 630 Z" fill="#7a7a5e" opacity="0.7"/>
-  <path d="M0 440 C 140 410, 280 390, 420 410 C 580 440, 700 390, 860 410 C 1000 430, 1120 400, 1200 420 L 1200 630 L 0 630 Z" fill="#6a5a48" opacity="0.75"/>
-  <text x="90" y="260" font-family="Georgia,serif" font-size="72" fill="#3b2f2a" font-weight="700">Bhootnath</text>
-  <text x="90" y="320" font-family="Georgia,serif" font-size="32" fill="#5c4d45">A peaceful place near Belagavi, Karnataka</text>
-  <text x="90" y="540" font-family="Georgia,serif" font-size="22" fill="#5c4d45">Shree Bhoothnath General Stores</text>
+  <circle cx="900" cy="180" r="58" fill="#f0c8a8" opacity="0.9"/>
+  <path d="M0 360 C 140 320, 260 290, 420 330 C 560 365, 700 290, 840 320 C 980 350, 1080 300, 1200 330 L 1200 630 L 0 630 Z" fill="#a08a76" opacity="0.7"/>
+  <path d="M0 440 C 140 410, 280 390, 420 410 C 580 440, 700 390, 860 410 C 1000 430, 1120 400, 1200 420 L 1200 630 L 0 630 Z" fill="#7a5e4a" opacity="0.75"/>
+  <text x="90" y="260" font-family="Georgia,serif" font-size="72" fill="#2f2522" font-weight="700">Bhootnath</text>
+  <text x="90" y="320" font-family="Georgia,serif" font-size="32" fill="#5a4a44">A peaceful place near Belagavi, Karnataka</text>
+  <text x="90" y="540" font-family="Georgia,serif" font-size="22" fill="#5a4a44">Shree Bhoothnath General Stores</text>
 </svg>

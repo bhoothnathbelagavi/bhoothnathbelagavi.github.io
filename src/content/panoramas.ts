@@ -31,32 +31,36 @@ export const panoramaSlots: PanoramaSlotConfig[] = [
     slot: 'morning',
     startHour: 5,
     endHour: 11,
-    image: '/images/panorama/bhootnath-morning-360.jpg',
-    poster: '/images/panorama/bhootnath-morning-poster.jpg',
+    // Temporary: using available 360 capture until a dedicated morning/sunrise panorama is supplied.
+    image: '/images/panorama/sv360-CIHM0ogKEICAgIDq3efKpQE-20261222-184556-4096.jpg',
+    poster: '/images/panorama/sv360-CIHM0ogKEICAgIDq3efKpQE-20261222-184556-4096.jpg',
     label: 'Morning'
   },
   {
     slot: 'afternoon',
     startHour: 11,
     endHour: 16,
-    image: '/images/panorama/bhootnath-afternoon-360.jpg',
-    poster: '/images/panorama/bhootnath-afternoon-poster.jpg',
+    // Temporary: using available 360 capture until a dedicated afternoon panorama is supplied.
+    image: '/images/panorama/sv360-CIHM0ogKEICAgIDq3efKpQE-20261222-184556-4096.jpg',
+    poster: '/images/panorama/sv360-CIHM0ogKEICAgIDq3efKpQE-20261222-184556-4096.jpg',
     label: 'Afternoon'
   },
   {
     slot: 'evening',
     startHour: 16,
     endHour: 19,
-    image: '/images/panorama/bhootnath-evening-360.jpg',
-    poster: '/images/panorama/bhootnath-evening-poster.jpg',
+    // Original 360 capture (evening, ~18:45 local time).
+    image: '/images/panorama/sv360-CIHM0ogKEICAgIDq3efKpQE-20261222-184556-4096.jpg',
+    poster: '/images/panorama/sv360-CIHM0ogKEICAgIDq3efKpQE-20261222-184556-4096.jpg',
     label: 'Evening'
   },
   {
     slot: 'night',
     startHour: 19,
     endHour: 5,
-    image: '/images/panorama/bhootnath-night-360.jpg',
-    poster: '/images/panorama/bhootnath-night-poster.jpg',
+    // Original 360 capture (evening-to-night, ~18:48 local time). Replace with a true night shot when available.
+    image: '/images/panorama/sv360-CIHM0ogKEICAgIDEq4WKPw-20261222-184818-4096.jpg',
+    poster: '/images/panorama/sv360-CIHM0ogKEICAgIDEq4WKPw-20261222-184818-4096.jpg',
     label: 'Night'
   }
 ];
@@ -65,8 +69,8 @@ export const panoramaFallback: PanoramaSlotConfig = {
   slot: 'afternoon',
   startHour: 0,
   endHour: 24,
-  image: '/images/panorama/bhootnath-afternoon-360.jpg',
-  poster: '/images/panorama/bhootnath-afternoon-poster.jpg',
+  image: '/images/panorama/sv360-CIHM0ogKEICAgIDq3efKpQE-20261222-184556-4096.jpg',
+  poster: '/images/panorama/sv360-CIHM0ogKEICAgIDq3efKpQE-20261222-184556-4096.jpg',
   label: 'Daytime'
 };
 

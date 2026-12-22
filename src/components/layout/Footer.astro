@@ -21,7 +21,10 @@ const socialLinks = [
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <p class="footer-name">{m.footer.businessName}</p>
+      <div class="footer-brand-lockup">
+        <img class="footer-logo" src="/images/sbgs/logo.png" alt="Shree Bhoothnath General Stores logo" width="72" height="72" loading="lazy" decoding="async" />
+        <p class="footer-name">{m.footer.businessName}</p>
+      </div>
       <p class="footer-tagline">{m.footer.tagline}</p>
       <p class="footer-independent">{m.footer.independent}</p>
     </div>
@@ -72,7 +75,7 @@ const socialLinks = [
 
 <style>
   .site-footer {
-    background: #efe6d6;
+    background: #f1e7dc;
     border-top: 1px solid var(--line);
     padding: 56px 0 28px;
     color: var(--ink-soft);
@@ -84,11 +87,23 @@ const socialLinks = [
     padding-bottom: 32px;
     border-bottom: 1px solid var(--line);
   }
+  .footer-brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .footer-logo {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
   .footer-name {
     font-family: var(--font-display);
     font-size: 1.7rem;
     color: var(--ink);
-    margin-bottom: 8px;
+    margin: 0;
   }
   .footer-tagline {
     margin-bottom: 16px;

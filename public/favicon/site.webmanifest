@@ -2,9 +2,10 @@
   "name": "Bhootnath | Shree Bhoothnath General Stores",
   "short_name": "Bhootnath",
   "icons": [
-    { "src": "/favicon/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+    { "src": "/favicon/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/favicon/icon-512.png", "type": "image/png", "sizes": "512x512" }
   ],
-  "theme_color": "#f5ecdf",
-  "background_color": "#fbf6ef",
+  "theme_color": "#f6efe8",
+  "background_color": "#fbf7f3",
   "display": "standalone"
 }
