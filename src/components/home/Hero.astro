@@ -132,7 +132,8 @@ const heroLabels = JSON.stringify({
     if (sceneValue) sceneValue.textContent = 'Bhootnath';
     if (status) status.textContent = 'Panorama view loaded.';
 
-    let paused = prefersReduced.matches;
+    // Autoplay by default (user-requested). Pause control is always available.
+    let paused = false;
     let raf = 0;
     let yaw = Math.random() * 10000; // random starting angle
     let dragging = false;
@@ -425,7 +426,7 @@ const heroLabels = JSON.stringify({
     text-align: center;
   }
   @media (max-width: 720px) {
-    .hero-media { min-height: 100svh; }
+    .hero-media { min-height: 100vh; min-height: 100svh; min-height: 100dvh; height: 100dvh; }
     .hero-content {
       padding: 96px 20px 112px;
       margin-left: 0;
