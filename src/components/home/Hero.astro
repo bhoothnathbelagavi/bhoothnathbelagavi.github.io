@@ -126,6 +126,11 @@ const heroLabels = JSON.stringify({
       return;
     }
 
+    // Match the visible device viewport exactly.
+    const setHeight = () => { (root as HTMLElement).style.minHeight = `${window.innerHeight}px`; };
+    setHeight();
+    window.addEventListener('resize', setHeight, { passive: true });
+
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const selected = pickRandomSlot(slots, fallbackSlot);
     const label = (labels as any)[selected.slot] || selected.label || '';
