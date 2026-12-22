@@ -126,10 +126,15 @@ const heroLabels = JSON.stringify({
       return;
     }
 
-    // Match the visible device viewport exactly.
-    const setHeight = () => { (root as HTMLElement).style.minHeight = `${window.innerHeight}px`; };
+    // Match the visible device viewport exactly and keep it updated.
+    const setHeight = () => {
+      const h = window.visualViewport?.height || window.innerHeight;
+      (root as HTMLElement).style.minHeight = `${Math.round(h)}px`;
+    };
     setHeight();
     window.addEventListener('resize', setHeight, { passive: true });
+    window.addEventListener('orientationchange', setHeight, { passive: true });
+    window.visualViewport?.addEventListener('resize', setHeight, { passive: true });
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const selected = pickRandomSlot(slots, fallbackSlot);
