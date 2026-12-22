@@ -105,7 +105,7 @@ const placeSchema = {
   </head>
   <body>
     <a class="skip-link" href="#main-content">{m.nav.skipToContent}</a>
-    <Header locale={locale} path={path} />
+    <Header locale={locale} path={path} overlay={path === '/'} />
     <main id="main-content">
       <slot />
     </main>
