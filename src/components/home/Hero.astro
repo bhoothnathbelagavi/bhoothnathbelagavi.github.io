@@ -69,8 +69,8 @@ const heroLabels = JSON.stringify({
 
     <div class="hero-controls container">
       <div class="hero-scene" aria-live="polite">
-        <span class="hero-scene-label">{m.hero.sceneLabel}:</span>
-        <span class="hero-scene-value" data-hero-scene>—</span>
+        <span class="hero-scene-label">360°</span>
+        <span class="hero-scene-value" data-hero-scene>{m.meta.siteName}</span>
       </div>
       <button type="button" class="hero-pause" data-hero-pause aria-pressed="false">
         <span class="hero-pause-icon" aria-hidden="true" data-hero-pause-icon>❚❚</span>
@@ -83,10 +83,21 @@ const heroLabels = JSON.stringify({
 </section>
 
 <script>
-  import { getPanoramaSlotForDate } from '@/lib/panorama-schedule';
-
   type Slot = { slot: string; startHour: number; endHour: number; image: string; poster: string; label: string };
   type Labels = { morning: string; afternoon: string; evening: string; night: string; pause: string; play: string; sceneLabel: string };
+
+  function pickRandomSlot(slots: Slot[], fallbackSlot: Slot): Slot {
+    // Pick from unique available images to avoid showing the same image twice as "different" slots.
+    const unique: Slot[] = [];
+    const seen = new Set<string>();
+    for (const s of slots) {
+      if (!s.image || seen.has(s.image)) continue;
+      seen.add(s.image);
+      unique.push(s);
+    }
+    const pool = unique.length > 0 ? unique : (slots.length > 0 ? slots : [fallbackSlot]);
+    return pool[Math.floor(Math.random() * pool.length)] || fallbackSlot;
+  }
 
   function initHero() {
     const root = document.querySelector<HTMLElement>('[data-hero]');
@@ -116,14 +127,14 @@ const heroLabels = JSON.stringify({
     }
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const selected = getPanoramaSlotForDate(new Date(), slots as any) as Slot || fallbackSlot;
+    const selected = pickRandomSlot(slots, fallbackSlot);
     const label = (labels as any)[selected.slot] || selected.label || '';
-    if (sceneValue) sceneValue.textContent = label;
-    if (status) status.textContent = `${labels.sceneLabel || 'Scene'}: ${label}`;
+    if (sceneValue) sceneValue.textContent = 'Bhootnath';
+    if (status) status.textContent = 'Panorama view loaded.';
 
     let paused = prefersReduced.matches;
     let raf = 0;
-    let yaw = 0;
+    let yaw = Math.random() * 10000; // random starting angle
     let dragging = false;
     let dragStartX = 0;
     let dragStartYaw = 0;
@@ -180,10 +191,11 @@ const heroLabels = JSON.stringify({
 
       const imgW = image.naturalWidth;
       const imgH = image.naturalHeight;
-      const scale = Math.max(h / imgH, w / (imgH * 2));
+      // Zoom in for an immersive feel while keeping the horizon pleasant.
+      const scale = Math.max(h / imgH, w / (imgH * 2)) * 1.22;
       const drawH = imgH * scale;
       drawW = imgW * scale;
-      const drawY = (h - drawH) / 2;
+      const drawY = (h - drawH) / 2 - drawH * 0.04;
 
       const totalW = drawW;
       let offsetX = -(yaw % totalW);
