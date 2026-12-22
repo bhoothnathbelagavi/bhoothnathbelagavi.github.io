@@ -1,0 +1,105 @@
+---
+import { getMessages } from '@/content/messages';
+import type { Locale } from '@/types/content';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = getMessages(locale);
+---
+<section class="section section-warm sbgs-intro">
+  <div class="container sbgs-grid">
+    <div class="sbgs-media card">
+      <img
+        src="/images/sbgs/storefront-illustration.svg"
+        alt={m.sbgs.storefrontAlt}
+        loading="lazy"
+        width="1200"
+        height="900"
+      />
+      <span class="photo-badge">{m.common.placeholderImage}</span>
+    </div>
+    <div class="sbgs-content">
+      <p class="eyebrow">{m.sbgs.eyebrow}</p>
+      <h2>{m.sbgs.heading}</h2>
+      <p class="sbgs-tagline">{m.sbgs.tagline}</p>
+      <p class="sbgs-body">{m.sbgs.body}</p>
+      <div class="sbgs-pills">
+        <span class="sbgs-pill">{m.sbgs.nearEntrance}</span>
+        <span class="sbgs-pill muted">{m.sbgs.independent}</span>
+      </div>
+      <p class="sbgs-categories-label">{m.categories.items.coldDrinks.name} · {m.categories.items.iceCreams.name} · {m.categories.items.snacks.name} · {m.categories.items.biscuits.name} · {m.categories.items.chocolates.name} · {locale === 'kn' ? 'ಪ್ಯಾಕೇಜ್ಡ್ ಕುಡಿಯುವ ನೀರು' : locale === 'hi' ? 'पैकेज्ड पीने का पानी' : locale === 'mr' ? 'पॅकेज्ड पिण्याचे पाणी' : 'Packaged drinking water'} · {locale === 'kn' ? 'ದೈನಂದಿನ किरಾಣಿ ಸಾಮಗ್ರಿಗಳು' : locale === 'hi' ? 'रोज़मर्रा का किराना' : locale === 'mr' ? 'दैनंदिन किराणा सामान' : 'Everyday groceries'}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sbgs-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .sbgs-media {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background: #efe4ce;
+  }
+  .sbgs-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .photo-badge {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    background: rgba(59, 47, 42, 0.62);
+    color: #fff8ef;
+    font-size: 0.72rem;
+    padding: 6px 10px;
+    border-radius: 999px;
+  }
+  .sbgs-tagline {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--forest);
+    margin-top: 14px;
+    margin-bottom: 18px;
+  }
+  .sbgs-body {
+    color: var(--ink-soft);
+    font-size: 1.04rem;
+    margin-bottom: 24px;
+    max-width: 560px;
+  }
+  .sbgs-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .sbgs-pill {
+    display: inline-flex;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #f7efe0;
+    border: 1px solid var(--line-soft);
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .sbgs-pill.muted {
+    background: transparent;
+  }
+  .sbgs-categories-label {
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+  @media (max-width: 900px) {
+    .sbgs-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

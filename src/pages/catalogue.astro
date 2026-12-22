@@ -1,0 +1,10 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CataloguePage from '@/components/catalogue/CataloguePage.astro';
+import { getMessages } from '@/content/messages';
+const locale = 'en';
+const m = getMessages(locale);
+---
+<BaseLayout locale={locale} title={m.meta.catalogueTitle} description={m.meta.catalogueDescription} path="/catalogue">
+  <CataloguePage locale={locale} />
+</BaseLayout>

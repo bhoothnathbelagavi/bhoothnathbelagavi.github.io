@@ -1,0 +1,93 @@
+---
+import { getMessages } from '@/content/messages';
+import type { Locale } from '@/types/content';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = getMessages(locale);
+const groups = [
+  { label: m.intro.couples, icon: '♥' },
+  { label: m.intro.friends, icon: '☀' },
+  { label: m.intro.families, icon: '⌂' },
+  { label: m.intro.travellers, icon: '✦' }
+];
+---
+<section class="intro section section-paper">
+  <div class="container intro-inner">
+    <p class="eyebrow">{m.intro.eyebrow}</p>
+    <h2 class="intro-heading">
+      <span class="intro-line">{m.intro.heading}</span>
+      <span class="intro-line accent">{m.intro.line}</span>
+    </h2>
+    <p class="intro-body">{m.intro.body}</p>
+    <ul class="intro-groups" aria-label="Visitors">
+      {groups.map((g) => (
+        <li class="intro-group">
+          <span class="intro-group-icon" aria-hidden="true">{g.icon}</span>
+          <span>{g.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .intro {
+    text-align: center;
+    position: relative;
+  }
+  .intro-inner {
+    max-width: 860px;
+  }
+  .intro .eyebrow {
+    justify-content: center;
+  }
+  .intro .eyebrow::before { display: none; }
+  .intro .eyebrow::after {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--terracotta);
+    border-radius: 2px;
+  }
+  .intro-heading {
+    margin-bottom: 24px;
+  }
+  .intro-line {
+    display: block;
+  }
+  .intro-line.accent {
+    color: var(--forest);
+    font-style: italic;
+  }
+  .intro-body {
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+    max-width: 700px;
+    margin: 0 auto 32px;
+    line-height: 1.85;
+  }
+  .intro-groups {
+    display: flex;
+    justify-content: center;
+    gap: 12px 20px;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+  }
+  .intro-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    background: var(--paper-warm);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-pill);
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .intro-group-icon {
+    color: var(--terracotta);
+    font-size: 0.95rem;
+  }
+</style>

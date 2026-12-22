@@ -1,0 +1,20 @@
+---
+import Hero from './Hero.astro';
+import Intro from './Intro.astro';
+import Discover from './Discover.astro';
+import Visit from './Visit.astro';
+import SbgsIntro from './SbgsIntro.astro';
+import Categories from './Categories.astro';
+import Social from './Social.astro';
+import type { Locale } from '@/types/content';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<Hero locale={locale} />
+<Intro locale={locale} />
+<Discover locale={locale} />
+<Visit locale={locale} />
+<SbgsIntro locale={locale} />
+<Categories locale={locale} />
+<Social locale={locale} />

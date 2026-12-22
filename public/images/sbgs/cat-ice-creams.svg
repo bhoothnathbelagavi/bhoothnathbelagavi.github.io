@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Ice creams illustration">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0%" stop-color="#fbf2e6"/><stop offset="100%" stop-color="#f0dfca"/></linearGradient></defs>
+  <rect width="600" height="600" rx="36" fill="url(#bg)"/>
+  <ellipse cx="300" cy="485" rx="160" ry="26" fill="#dcccad" opacity="0.6"/>
+  <!-- cone -->
+  <g transform="translate(240 260)">
+    <path d="M20 0 L120 0 L85 220 L55 220 Z" fill="#e8c27a" stroke="#c89a58" stroke-width="3"/>
+    <path d="M30 30 L110 30 M35 70 L105 70 M42 110 L98 110 M48 150 L92 150 M53 185 L87 185" stroke="#d4a860" stroke-width="2.5"/>
+    <path d="M28 20 L80 200 M112 20 L60 200" stroke="#d4a860" stroke-width="2" opacity="0.7"/>
+  </g>
+  <!-- scoops -->
+  <path d="M250 290 C 240 240, 270 210, 310 215 C 340 190, 385 200, 395 240 C 420 250, 420 290, 395 305 L 250 305 Z" fill="#f2b7a8" stroke="#d88f84" stroke-width="3"/>
+  <path d="M260 255 C 255 215, 285 195, 315 200 C 345 180, 375 195, 380 225 C 400 235, 395 265, 375 275 L 265 275 Z" fill="#f6e2b8" stroke="#dcc088" stroke-width="3"/>
+  <circle cx="295" cy="235" r="6" fill="#e89a8a" opacity="0.5"/>
+  <circle cx="345" cy="255" r="5" fill="#e89a8a" opacity="0.5"/>
+  <!-- popsicle -->
+  <g transform="translate(120 170)">
+    <rect x="30" y="20" width="90" height="150" rx="45" fill="#b7d7a8" stroke="#8aaa78" stroke-width="3"/>
+    <rect x="62" y="170" width="26" height="70" rx="6" fill="#e8cfa0" stroke="#d0b080" stroke-width="3"/>
+    <path d="M55 60 Q75 50 95 60" fill="none" stroke="#d4ecc8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M55 90 Q75 80 95 90" fill="none" stroke="#d4ecc8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- sparkles -->
+  <path d="M440 180 L448 200 L468 200 L452 214 L458 234 L440 220 L422 234 L428 214 L412 200 L432 200 Z" fill="#f0c96a" opacity="0.7"/>
+  <circle cx="470" cy="300" r="5" fill="#f0c96a" opacity="0.6"/>
+</svg>

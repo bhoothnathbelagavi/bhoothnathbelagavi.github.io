@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Biscuits illustration">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0%" stop-color="#f8f1e4"/><stop offset="100%" stop-color="#efe0c8"/></linearGradient></defs>
+  <rect width="600" height="600" rx="36" fill="url(#bg)"/>
+  <ellipse cx="300" cy="480" rx="170" ry="28" fill="#dcccad" opacity="0.6"/>
+  <!-- plate -->
+  <ellipse cx="300" cy="390" rx="190" ry="55" fill="#f6efe4" stroke="#d8c8ae" stroke-width="3"/>
+  <ellipse cx="300" cy="380" rx="150" ry="38" fill="none" stroke="#e6daca" stroke-width="2"/>
+  <!-- biscuits stack -->
+  <g transform="translate(200 240)">
+    <rect x="20" y="110" width="160" height="28" rx="10" fill="#e0b06a" stroke="#c28a4a" stroke-width="3"/>
+    <rect x="25" y="82" width="150" height="28" rx="10" fill="#e8be78" stroke="#c89452" stroke-width="3"/>
+    <rect x="30" y="54" width="140" height="28" rx="10" fill="#dca860" stroke="#be8646" stroke-width="3"/>
+    <circle cx="60" cy="68" r="4" fill="#c88a4a"/><circle cx="95" cy="68" r="4" fill="#c88a4a"/><circle cx="130" cy="68" r="4" fill="#c88a4a"/>
+    <circle cx="55" cy="96" r="4" fill="#cc9252"/><circle cx="90" cy="96" r="4" fill="#cc9252"/><circle cx="125" cy="96" r="4" fill="#cc9252"/><circle cx="155" cy="96" r="4" fill="#cc9252"/>
+    <circle cx="60" cy="124" r="4" fill="#c48848"/><circle cx="95" cy="124" r="4" fill="#c48848"/><circle cx="130" cy="124" r="4" fill="#c48848"/>
+  </g>
+  <!-- round biscuit -->
+  <g transform="translate(120 300)">
+    <circle cx="60" cy="60" r="58" fill="#e6c080" stroke="#c89a58" stroke-width="3"/>
+    <circle cx="60" cy="60" r="42" fill="none" stroke="#d4a862" stroke-width="2"/>
+    <circle cx="45" cy="45" r="4" fill="#c89050"/><circle cx="75" cy="45" r="4" fill="#c89050"/>
+    <circle cx="60" cy="60" r="4" fill="#c89050"/><circle cx="45" cy="75" r="4" fill="#c89050"/><circle cx="75" cy="75" r="4" fill="#c89050"/>
+  </g>
+  <!-- packet -->
+  <g transform="translate(390 180) rotate(8)">
+    <rect x="10" y="20" width="110" height="160" rx="10" fill="#7ea6c8" stroke="#5a7ea0" stroke-width="3"/>
+    <path d="M10 48 L120 48 M10 152 L120 152" stroke="#6a90b2" stroke-width="2"/>
+    <rect x="30" y="72" width="70" height="55" rx="8" fill="#f6f0e4" opacity="0.85"/>
+    <circle cx="65" cy="100" r="16" fill="#e6c080" stroke="#c89a58" stroke-width="2"/>
+    <circle cx="60" cy="96" r="2.5" fill="#c89050"/><circle cx="70" cy="96" r="2.5" fill="#c89050"/><circle cx="65" cy="104" r="2.5" fill="#c89050"/>
+  </g>
+</svg>

@@ -1,0 +1,104 @@
+---
+import { getMessages } from '@/content/messages';
+import { siteConfig } from '@/content/site';
+import type { Locale } from '@/types/content';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = getMessages(locale);
+const links = [
+  { key: 'instagram', label: m.social.instagram, href: siteConfig.social.instagram, icon: 'ig' },
+  { key: 'facebook', label: m.social.facebook, href: siteConfig.social.facebook, icon: 'fb' },
+  { key: 'whatsapp', label: m.social.whatsapp, href: siteConfig.social.whatsapp, icon: 'wa' }
+].filter((l) => l.href);
+---
+<section class="section section-warm social-section">
+  <div class="container social-inner">
+    <div>
+      <p class="eyebrow">{m.social.eyebrow}</p>
+      <h2>{m.social.heading}</h2>
+      <p class="social-body">{m.social.body}</p>
+    </div>
+    <div class="social-links-wrap">
+      {links.length > 0 ? (
+        <div class="social-links">
+          {links.map((link) => (
+            <a class="social-link card" href={link.href} target="_blank" rel="noopener noreferrer">
+              <span class="social-icon" aria-hidden="true">
+                {link.icon === 'wa' && (
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21a9 9 0 1 0-7.7-4.3L3 21l4.4-1.2A8.9 8.9 0 0 0 12 21Z"/><path d="M9 8.5c.2-.5.4-.5.7-.5h.6c.2 0 .4 0 .6.4l.8 1.8c.1.2.1.5 0 .7l-.4.6c-.1.2-.3.4-.1.7.2.4.8 1.2 1.7 1.9.9.8 1.8 1.1 2.2 1.2.3.1.5 0 .7-.2l.8-.9c.2-.2.4-.2.7-.1l1.7.8c.3.1.5.3.5.5v.6c0 .4-.2.9-.7 1.2-.5.3-1.2.5-2.2.3-1.4-.2-3.2-1-4.8-2.6-1.7-1.7-2.6-3.6-2.8-5 0-1 .2-1.7.6-2.2Z"/></svg>
+                )}
+                {link.icon === 'ig' && (
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+                )}
+                {link.icon === 'fb' && (
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 3h-3a5 5 0 0 0-5 5v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h3V3Z"/></svg>
+                )}
+              </span>
+              <span class="social-link-label">{link.label}</span>
+              <span class="sr-only">(opens in new tab)</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="social-empty">Social links will appear here when configured.</p>
+      )}
+      <p class="social-note">{m.social.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .social-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .social-body {
+    margin-top: 18px;
+    color: var(--ink-soft);
+    max-width: 480px;
+  }
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 24px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 700;
+    min-width: 180px;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .social-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+  }
+  .social-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #f3e8d5;
+    color: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .social-note {
+    margin-top: 16px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  .social-empty {
+    color: var(--ink-muted);
+  }
+  @media (max-width: 800px) {
+    .social-inner { grid-template-columns: 1fr; gap: 24px; }
+  }
+</style>

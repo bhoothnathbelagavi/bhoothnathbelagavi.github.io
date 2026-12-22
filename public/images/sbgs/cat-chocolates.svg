@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Chocolates illustration">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0%" stop-color="#f7eee4"/><stop offset="100%" stop-color="#eadccc"/></linearGradient></defs>
+  <rect width="600" height="600" rx="36" fill="url(#bg)"/>
+  <ellipse cx="300" cy="480" rx="165" ry="26" fill="#dcccad" opacity="0.6"/>
+  <!-- chocolate bar -->
+  <g transform="translate(170 210) rotate(-8)">
+    <rect x="20" y="30" width="240" height="140" rx="10" fill="#7a4a32" stroke="#5a3424" stroke-width="3"/>
+    <rect x="32" y="42" width="216" height="116" rx="6" fill="#8a5a3e"/>
+    <g fill="#7a4e36" stroke="#6a3e28" stroke-width="1.5">
+      <rect x="42" y="52" width="44" height="42" rx="4"/><rect x="94" y="52" width="44" height="42" rx="4"/><rect x="146" y="52" width="44" height="42" rx="4"/><rect x="198" y="52" width="40" height="42" rx="4"/>
+      <rect x="42" y="102" width="44" height="42" rx="4"/><rect x="94" y="102" width="44" height="42" rx="4"/><rect x="146" y="102" width="44" height="42" rx="4"/><rect x="198" y="102" width="40" height="42" rx="4"/>
+    </g>
+    <!-- wrapper peeled -->
+    <path d="M260 30 L320 30 L300 170 L240 170 Z" fill="#c86b4f" stroke="#a84e38" stroke-width="3"/>
+    <path d="M275 60 L305 60 M272 90 L302 90 M268 120 L298 120" stroke="#d88a74" stroke-width="2"/>
+  </g>
+  <!-- small candies -->
+  <g transform="translate(120 360)">
+    <circle cx="40" cy="40" r="28" fill="#d88a5a" stroke="#b86a3e" stroke-width="3"/>
+    <path d="M12 40 L-10 25 L-10 55 Z" fill="#e8a87a" stroke="#c87a56" stroke-width="2"/>
+    <path d="M68 40 L90 25 L90 55 Z" fill="#e8a87a" stroke="#c87a56" stroke-width="2"/>
+    <circle cx="40" cy="40" r="10" fill="#f0c8a8" opacity="0.5"/>
+  </g>
+  <g transform="translate(380 340)">
+    <circle cx="40" cy="40" r="26" fill="#a86a8a" stroke="#885070" stroke-width="3"/>
+    <path d="M14 40 L-6 26 L-6 54 Z" fill="#c88aaa" stroke="#a86a8a" stroke-width="2"/>
+    <path d="M66 40 L86 26 L86 54 Z" fill="#c88aaa" stroke="#a86a8a" stroke-width="2"/>
+    <circle cx="40" cy="40" r="9" fill="#e0b8cc" opacity="0.5"/>
+  </g>
+  <!-- sparkle -->
+  <path d="M430 170 L436 186 L452 186 L439 197 L444 213 L430 202 L416 213 L421 197 L408 186 L424 186 Z" fill="#f0c96a" opacity="0.7"/>
+</svg>

@@ -1,0 +1,10 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HomePage from '@/components/home/HomePage.astro';
+import { getMessages } from '@/content/messages';
+const locale = 'en';
+const m = getMessages(locale);
+---
+<BaseLayout locale={locale} title={m.meta.homeTitle} description={m.meta.homeDescription} path="/">
+  <HomePage locale={locale} />
+</BaseLayout>

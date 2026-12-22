@@ -1,0 +1,188 @@
+---
+import { getMessages } from '@/content/messages';
+import { localePath } from '@/lib/i18n';
+import type { Locale } from '@/types/content';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = getMessages(locale);
+const categories = [
+  { ...m.categories.items.coldDrinks, image: '/images/sbgs/cat-cold-drinks.svg' },
+  { ...m.categories.items.iceCreams, image: '/images/sbgs/cat-ice-creams.svg' },
+  { ...m.categories.items.snacks, image: '/images/sbgs/cat-snacks.svg' },
+  { ...m.categories.items.biscuits, image: '/images/sbgs/cat-biscuits.svg' },
+  { ...m.categories.items.chocolates, image: '/images/sbgs/cat-chocolates.svg' }
+];
+---
+<section class="catalogue-hero">
+  <div class="container catalogue-hero-inner">
+    <p class="eyebrow">{m.meta.siteName} / SBGS</p>
+    <h1>{m.catalogue.title}</h1>
+    <p class="catalogue-lead">{m.catalogue.description}</p>
+    <a class="btn btn-secondary" href={localePath(locale, '/')}>{m.catalogue.backHome}</a>
+  </div>
+</section>
+
+<section class="section section-paper">
+  <div class="container">
+    <div class="catalogue-status card">
+      <div class="catalogue-status-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+      <div>
+        <p class="catalogue-status-label">{m.catalogue.comingSoon}</p>
+        <h2 class="catalogue-status-heading">{m.catalogue.statusHeading}</h2>
+        <p class="catalogue-status-body">{m.catalogue.statusBody}</p>
+        <p class="catalogue-status-note">{m.catalogue.note}</p>
+      </div>
+    </div>
+
+    <div class="catalogue-categories">
+      <div class="section-heading">
+        <p class="eyebrow">{m.categories.eyebrow}</p>
+        <h2>{m.catalogue.categoriesHeading}</h2>
+        <p>{m.catalogue.categoriesIntro}</p>
+      </div>
+      <div class="catalogue-grid">
+        {categories.map((cat) => (
+          <article class="catalogue-card card">
+            <div class="catalogue-card-media">
+              <img src={cat.image} alt="" loading="lazy" width="600" height="600" />
+            </div>
+            <div class="catalogue-card-body">
+              <h3>{cat.name}</h3>
+              <p>{cat.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!--
+      Future CMS / catalogue integration point (intentionally isolated).
+      When the external catalogue CMS is ready, replace the placeholder below with:
+      <iframe
+        src="https://YOUR-CATALOGUE-URL.example"
+        title="SBGS product catalogue"
+        loading="lazy"
+        class="catalogue-iframe"
+      ></iframe>
+      Keep this container as the single integration point. Do not scatter catalogue logic across components.
+    -->
+    <div class="catalogue-embed card" id="catalogue-embed" data-catalogue-embed="future-cms-iframe">
+      <div class="catalogue-embed-inner">
+        <p class="catalogue-embed-label">Future catalogue integration</p>
+        <h3>Catalogue space reserved</h3>
+        <p>This area is reserved for the future catalogue integration (iframe). No product database or ordering is included in this version.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .catalogue-hero {
+    background: linear-gradient(180deg, #efe4cf 0%, var(--paper) 100%);
+    padding: 72px 0 32px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .catalogue-hero-inner {
+    max-width: 860px;
+  }
+  .catalogue-lead {
+    margin-top: 18px;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    max-width: 680px;
+    margin-bottom: 28px;
+  }
+  .catalogue-status {
+    padding: 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: #fbf1e4;
+    border-color: #ecd8bf;
+    margin-bottom: 48px;
+  }
+  .catalogue-status-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: #f3e3cf;
+    color: var(--terracotta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .catalogue-status-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terracotta-dark);
+    margin-bottom: 6px;
+  }
+  .catalogue-status-heading {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 10px;
+  }
+  .catalogue-status-body {
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+    max-width: 760px;
+  }
+  .catalogue-status-note {
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    margin: 0;
+  }
+  .catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .catalogue-card { overflow: hidden; }
+  .catalogue-card-media {
+    background: #f3e8d5;
+    aspect-ratio: 1;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .catalogue-card-media img { width: 100%; height: 100%; object-fit: contain; }
+  .catalogue-card-body { padding: 20px 18px 22px; }
+  .catalogue-card-body h3 { margin-bottom: 6px; font-size: 1.2rem; }
+  .catalogue-card-body p { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.65; }
+  .catalogue-embed {
+    margin-top: 40px;
+    padding: 28px;
+    border-style: dashed;
+    border-color: #d8c8ad;
+    background: #fbf8f2;
+  }
+  .catalogue-embed-inner {
+    max-width: 700px;
+  }
+  .catalogue-embed-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+  .catalogue-embed h3 { margin-bottom: 8px; }
+  .catalogue-embed p { color: var(--ink-soft); margin: 0; }
+  @media (max-width: 1100px) {
+    .catalogue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 700px) {
+    .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .catalogue-status { flex-direction: column; }
+  }
+  @media (max-width: 440px) {
+    .catalogue-grid { grid-template-columns: 1fr; }
+  }
+</style>

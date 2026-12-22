@@ -1,0 +1,298 @@
+---
+import { getMessages } from '@/content/messages';
+import { siteConfig } from '@/content/site';
+import type { Locale } from '@/types/content';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = getMessages(locale);
+// Configurable embed query. Update if a precise embed/place ID is confirmed.
+const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Karnataka&output=embed';
+---
+<section class="section section-paper" id="visit">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">{m.visit.eyebrow}</p>
+      <h2>{m.visit.heading}</h2>
+      <p>{m.visit.intro}</p>
+    </div>
+
+    <div class="visit-grid">
+      <div class="visit-card card">
+        <div class="visit-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+        </div>
+        <h3>{m.visit.locationTitle}</h3>
+        <p>{m.visit.locationBody}</p>
+        <p class="visit-highlight">{m.sbgs.nearEntrance}</p>
+        <a class="btn btn-primary visit-btn" href={siteConfig.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+          {m.visit.directionsCta}
+          <span class="sr-only">(opens in new tab)</span>
+        </a>
+      </div>
+
+      <div class="visit-card card">
+        <div class="visit-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17h18M5 17l2-7h10l2 7"/><circle cx="8.5" cy="17" r="2"/><circle cx="15.5" cy="17" r="2"/></svg>
+        </div>
+        <h3>{m.visit.accessTitle}</h3>
+        <p>{m.visit.accessBody}</p>
+        <ul class="visit-list">
+          <li>{m.visit.accessRoad}</li>
+          <li>{m.visit.accessWalk}</li>
+          <li>{m.visit.accessParking}</li>
+        </ul>
+      </div>
+
+      <div class="visit-card card">
+        <div class="visit-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18v10H3z"/><path d="M7 12h.01M17 12h.01M12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+        </div>
+        <h3>{m.visit.feesTitle}</h3>
+        <p>{m.visit.feesBody}</p>
+        <ul class="visit-fees">
+          <li><span class="fee-dot" aria-hidden="true"></span><span>{m.visit.feeTwoWheeler}</span></li>
+          <li><span class="fee-dot" aria-hidden="true"></span><span>{m.visit.feeFourWheeler}</span></li>
+          <li><span class="fee-dot" aria-hidden="true"></span><span>{m.visit.feePedestrian}</span></li>
+        </ul>
+        <p class="visit-note-small">{m.visit.feeHours}</p>
+      </div>
+
+      <div class="visit-card card">
+        <div class="visit-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <h3>{m.visit.facilitiesTitle}</h3>
+        <p>{m.visit.facilitiesBody}</p>
+        <ul class="visit-list">
+          <li>{m.visit.facilityWashroom}</li>
+          <li>{m.visit.facilityWater}</li>
+          <li>{m.visit.facilityShade}</li>
+          <li>{m.visit.facilityNetwork}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="visit-disclaimer card">
+      <div class="visit-disclaimer-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M12 7h.01" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <p class="visit-disclaimer-title">{m.visit.disclaimerTitle}</p>
+        <p>{m.visit.disclaimerBody}</p>
+      </div>
+    </div>
+
+    <div class="visit-map card" id="map">
+      <div class="visit-map-header">
+        <div>
+          <p class="eyebrow">{m.visit.locationTitle}</p>
+          <h3>{m.visit.mapTitle}</h3>
+        </div>
+        <a class="btn btn-secondary" href={siteConfig.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+          {m.visit.openMap} <span class="sr-only">(opens in new tab)</span>
+        </a>
+      </div>
+      <div class="map-frame" data-map-frame data-map-src={mapEmbedSrc}>
+        <div class="map-placeholder" data-map-placeholder>
+          <div class="map-placeholder-inner">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+            <p>{m.visit.mapPlaceholder}</p>
+            <button type="button" class="btn btn-primary" data-map-load>{m.visit.mapTitle}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initMap() {
+    const frame = document.querySelector<HTMLElement>('[data-map-frame]');
+    const btn = document.querySelector<HTMLButtonElement>('[data-map-load]');
+    const placeholder = document.querySelector<HTMLElement>('[data-map-placeholder]');
+    if (!frame || !btn || !placeholder) return;
+    if (frame.dataset.ready === 'true') return;
+    frame.dataset.ready = 'true';
+    btn.addEventListener('click', () => {
+      const src = frame.dataset.mapSrc;
+      if (!src) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.title = 'Map showing Bhootnath near Belagavi';
+      iframe.allowFullscreen = true;
+      iframe.className = 'map-iframe';
+      placeholder.replaceWith(iframe);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMap, { once: true });
+  else initMap();
+</script>
+
+<style>
+  .visit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .visit-card {
+    padding: 28px 24px;
+  }
+  .visit-card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #f3e8d5;
+    color: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .visit-card h3 {
+    margin-bottom: 10px;
+  }
+  .visit-card p {
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    margin-bottom: 14px;
+  }
+  .visit-highlight {
+    color: var(--forest-dark) !important;
+    font-weight: 600;
+  }
+  .visit-btn {
+    margin-top: 8px;
+    width: 100%;
+  }
+  .visit-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .visit-list li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+  .visit-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 7px;
+    height: 7px;
+    background: var(--sun);
+    border-radius: 50%;
+  }
+  .visit-fees {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .visit-fees li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+  }
+  .fee-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    margin-top: 0.6em;
+    flex-shrink: 0;
+  }
+  .visit-note-small {
+    font-size: 0.86rem !important;
+    color: var(--ink-muted) !important;
+    margin-bottom: 0 !important;
+  }
+  .visit-disclaimer {
+    padding: 24px 28px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: #fbf1e4;
+    border-color: #ecd8bf;
+    margin-bottom: 24px;
+  }
+  .visit-disclaimer-icon {
+    color: var(--terracotta);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .visit-disclaimer-title {
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .visit-disclaimer p:last-child {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  .visit-map {
+    padding: 28px;
+  }
+  .visit-map-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .visit-map-header h3 { margin-top: 4px; }
+  .map-frame {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line-soft);
+    background: #e9e0cf;
+    min-height: 380px;
+  }
+  .map-placeholder {
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    background:
+      linear-gradient(180deg, #e8dfcc 0%, #ddd0b5 100%);
+  }
+  .map-placeholder-inner {
+    text-align: center;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .map-placeholder-inner p { max-width: 320px; }
+  .map-iframe {
+    width: 100%;
+    height: 420px;
+    border: 0;
+    display: block;
+  }
+  @media (max-width: 1100px) {
+    .visit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .visit-grid { grid-template-columns: 1fr; }
+    .visit-disclaimer { flex-direction: column; gap: 10px; }
+    .visit-map { padding: 20px; }
+  }
+</style>

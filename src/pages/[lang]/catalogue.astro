@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CataloguePage from '@/components/catalogue/CataloguePage.astro';
+import { getMessages } from '@/content/messages';
+import type { Locale } from '@/types/content';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'kn' } },
+    { params: { lang: 'hi' } },
+    { params: { lang: 'mr' } }
+  ];
+}
+
+const locale = Astro.params.lang as Locale;
+const m = getMessages(locale);
+---
+<BaseLayout locale={locale} title={m.meta.catalogueTitle} description={m.meta.catalogueDescription} path="/catalogue">
+  <CataloguePage locale={locale} />
+</BaseLayout>

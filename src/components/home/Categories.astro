@@ -1,0 +1,108 @@
+---
+import { getMessages } from '@/content/messages';
+import { localePath } from '@/lib/i18n';
+import type { Locale } from '@/types/content';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = getMessages(locale);
+const items = [
+  { key: 'coldDrinks', ...m.categories.items.coldDrinks, image: '/images/sbgs/cat-cold-drinks.svg' },
+  { key: 'iceCreams', ...m.categories.items.iceCreams, image: '/images/sbgs/cat-ice-creams.svg' },
+  { key: 'snacks', ...m.categories.items.snacks, image: '/images/sbgs/cat-snacks.svg' },
+  { key: 'biscuits', ...m.categories.items.biscuits, image: '/images/sbgs/cat-biscuits.svg' },
+  { key: 'chocolates', ...m.categories.items.chocolates, image: '/images/sbgs/cat-chocolates.svg' }
+];
+---
+<section class="section section-paper" id="categories">
+  <div class="container">
+    <div class="categories-header">
+      <div class="section-heading">
+        <p class="eyebrow">{m.categories.eyebrow}</p>
+        <h2>{m.categories.heading}</h2>
+        <p>{m.categories.intro}</p>
+      </div>
+      <a class="btn btn-secondary" href={localePath(locale, '/catalogue')}>{m.categories.exploreCta}</a>
+    </div>
+
+    <div class="categories-grid">
+      {items.map((item) => (
+        <article class="category-card card">
+          <div class="category-media">
+            <img src={item.image} alt="" loading="lazy" width="600" height="600" />
+          </div>
+          <div class="category-body">
+            <h3>{item.name}</h3>
+            <p>{item.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="categories-note">{m.categories.note}</p>
+  </div>
+</section>
+
+<style>
+  .categories-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-end;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .categories-header .section-heading { margin-bottom: 24px; }
+  .categories-header .btn { margin-bottom: 32px; }
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .category-card {
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .category-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+  .category-media {
+    background: #f3e8d5;
+    aspect-ratio: 1;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .category-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .category-body {
+    padding: 20px 18px 22px;
+  }
+  .category-body h3 {
+    margin-bottom: 6px;
+    font-size: 1.2rem;
+  }
+  .category-body p {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+  .categories-note {
+    margin-top: 24px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 1100px) {
+    .categories-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 700px) {
+    .categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .categories-header .btn { margin-bottom: 24px; }
+  }
+  @media (max-width: 440px) {
+    .categories-grid { grid-template-columns: 1fr; }
+  }
+</style>

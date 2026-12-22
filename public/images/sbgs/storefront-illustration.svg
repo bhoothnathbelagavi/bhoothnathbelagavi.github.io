@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Illustrated storefront placeholder for Shree Bhoothnath General Stores">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3e6c8"/>
+      <stop offset="100%" stop-color="#efe0c6"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#96a77a"/>
+      <stop offset="100%" stop-color="#7e9168"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <circle cx="930" cy="170" r="58" fill="#f0c97a" opacity="0.85"/>
+  <path d="M0 420 C 180 360, 340 340, 520 380 C 720 430, 860 340, 1040 370 C 1140 390, 1180 380, 1200 390 L 1200 900 L 0 900 Z" fill="url(#hill)" opacity="0.7"/>
+  <path d="M0 560 C 160 540, 320 520, 520 545 C 720 575, 880 530, 1080 545 C 1140 552, 1180 548, 1200 555 L 1200 900 L 0 900 Z" fill="#d8c8a8" opacity="0.7"/>
+  <!-- ground -->
+  <rect x="0" y="700" width="1200" height="200" fill="#dccba9"/>
+  <!-- store building -->
+  <g transform="translate(260 260)">
+    <rect x="80" y="180" width="520" height="300" rx="8" fill="#f7efd9" stroke="#8a6a4f" stroke-width="4"/>
+    <path d="M40 190 L340 60 L640 190 Z" fill="#c86b4f" stroke="#8a4d3a" stroke-width="4"/>
+    <rect x="130" y="250" width="170" height="140" rx="6" fill="#dcebe8" stroke="#8a6a4f" stroke-width="3"/>
+    <line x1="215" y1="250" x2="215" y2="390" stroke="#8a6a4f" stroke-width="3"/>
+    <line x1="130" y1="320" x2="300" y2="320" stroke="#8a6a4f" stroke-width="3"/>
+    <rect x="380" y="290" width="150" height="190" rx="6" fill="#ead9b8" stroke="#8a6a4f" stroke-width="3"/>
+    <circle cx="505" cy="390" r="5" fill="#8a6a4f"/>
+    <!-- awning -->
+    <path d="M95 240 L585 240 L560 290 L120 290 Z" fill="#e7b06a" stroke="#9a6a3a" stroke-width="3"/>
+    <path d="M145 240 L165 290 M205 240 L215 290 M265 240 L265 290 M325 240 L315 290 M385 240 L365 290 M445 240 L415 290 M505 240 L465 290 M555 240 L515 290" stroke="#d89a52" stroke-width="3"/>
+    <!-- sign board -->
+    <rect x="170" y="120" width="340" height="58" rx="10" fill="#fff8ee" stroke="#8a6a4f" stroke-width="3"/>
+    <text x="340" y="156" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#5c3f2f" font-weight="700">Shree Bhoothnath</text>
+    <text x="340" y="214" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#6a4a38">General Stores</text>
+    <!-- small items in window -->
+    <circle cx="170" cy="355" r="14" fill="#d86a5a" opacity="0.7"/>
+    <circle cx="200" cy="360" r="12" fill="#6aa86a" opacity="0.7"/>
+    <rect x="235" y="345" width="35" height="40" rx="4" fill="#7ab0d8" opacity="0.6"/>
+  </g>
+  <!-- tree -->
+  <g transform="translate(120 420)">
+    <rect x="70" y="150" width="36" height="160" rx="8" fill="#8a6a4a"/>
+    <circle cx="88" cy="110" r="70" fill="#7ea06a"/>
+    <circle cx="45" cy="145" r="50" fill="#6f9360"/>
+    <circle cx="130" cy="145" r="52" fill="#88a86f"/>
+  </g>
+  <!-- small sign -->
+  <g transform="translate(860 520)">
+    <line x1="60" y1="40" x2="60" y2="210" stroke="#8a6a4a" stroke-width="6" stroke-linecap="round"/>
+    <rect x="10" y="20" width="170" height="70" rx="8" fill="#fff6e6" stroke="#8a6a4a" stroke-width="3"/>
+    <text x="95" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#5c4d45">Welcome</text>
+    <text x="95" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#7a6a5a">near the entrance</text>
+  </g>
+  <!-- path -->
+  <path d="M560 900 C 570 820, 600 780, 590 700" fill="none" stroke="#cdbb98" stroke-width="28" stroke-linecap="round"/>
+  <text x="600" y="860" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#7a6a58" opacity="0.9">Original storefront illustration / photo can be replaced here</text>
+</svg>

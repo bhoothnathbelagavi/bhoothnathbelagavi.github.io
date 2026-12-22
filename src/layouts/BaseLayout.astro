@@ -1,0 +1,143 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import { getMessages } from '@/content/messages';
+import { siteConfig } from '@/content/site';
+import { locales, defaultLocale, localePath } from '@/lib/i18n';
+import type { Locale } from '@/types/content';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: '/' | '/catalogue';
+  image?: string;
+}
+
+const { locale, title, description, path, image } = Astro.props;
+const m = getMessages(locale);
+const canonical = new URL(localePath(locale, path), siteConfig.siteUrl).toString();
+const ogImage = new URL(image || '/images/placeholders/og-cover.svg', siteConfig.siteUrl).toString();
+
+const alternates = locales.map((l) => ({
+  code: l.htmlLang,
+  href: new URL(localePath(l.code, path), siteConfig.siteUrl).toString()
+}));
+const xDefault = new URL(localePath(defaultLocale, path), siteConfig.siteUrl).toString();
+
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: siteConfig.businessName,
+  description: m.footer.independent,
+  telephone: siteConfig.phone,
+  url: siteConfig.siteUrl,
+  hasMap: siteConfig.googleMapsUrl,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: siteConfig.location.near,
+    addressRegion: siteConfig.location.region,
+    addressCountry: siteConfig.location.country
+  },
+  areaServed: {
+    '@type': 'Place',
+    name: `${siteConfig.name}, ${siteConfig.location.near}, ${siteConfig.location.region}`
+  }
+};
+
+const placeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: `${siteConfig.name}, ${siteConfig.location.near}`,
+  description: m.meta.homeDescription,
+  touristType: ['Families', 'Couples', 'Friends', 'Travellers'],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: siteConfig.location.near,
+    addressRegion: siteConfig.location.region,
+    addressCountry: siteConfig.location.country
+  },
+  hasMap: siteConfig.googleMapsUrl,
+  url: siteConfig.siteUrl
+};
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5ecdf" />
+    <meta name="robots" content="index,follow" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.code} href={alt.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === 'en' ? 'en_IN' : locale === 'kn' ? 'kn_IN' : locale === 'hi' ? 'hi_IN' : 'mr_IN'} />
+    <meta property="og:site_name" content={siteConfig.businessName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Noto+Serif+Kannada:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(placeSchema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{m.nav.skipToContent}</a>
+    <Header locale={locale} path={path} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer locale={locale} path={path} />
+    <script>
+      // Persist language selection for route switching convenience.
+      document.addEventListener('change', (e) => {
+        const target = e.target;
+        if (!(target instanceof HTMLSelectElement)) return;
+        if (target.dataset.langSelect !== 'true') return;
+        const locale = target.value;
+        try { localStorage.setItem('sbgs-locale', locale); } catch {}
+        const url = target.selectedOptions[0]?.dataset.href;
+        if (url) window.location.href = url;
+      });
+
+      // Mobile menu toggle
+      const toggle = document.querySelector('[data-menu-toggle]');
+      const nav = document.querySelector('[data-mobile-nav]');
+      if (toggle instanceof HTMLButtonElement && nav instanceof HTMLElement) {
+        toggle.addEventListener('click', () => {
+          const open = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!open));
+          nav.hidden = open;
+          document.body.classList.toggle('nav-open', !open);
+        });
+        nav.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => {
+            toggle.setAttribute('aria-expanded', 'false');
+            nav.hidden = true;
+            document.body.classList.remove('nav-open');
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Photo placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#ddd0b8"/>
+      <stop offset="100%" stop-color="#c9b999"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <g fill="none" stroke="#9a8a72" stroke-width="2" opacity="0.5">
+    <path d="M0 560 L280 420 L480 500 L700 340 L920 460 L1200 380 L1200 800 L0 800 Z" fill="#bba98a" stroke="none" opacity="0.35"/>
+    <circle cx="860" cy="240" r="46" />
+    <path d="M420 560 L560 420 L700 560 M620 500 L700 420 L800 540" />
+  </g>
+  <rect x="380" y="350" width="440" height="100" rx="12" fill="#f5ecdf" opacity="0.85"/>
+  <text x="600" y="392" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#5c4d45">Original photograph</text>
+  <text x="600" y="426" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#7a6a5a">to be added</text>
+</svg>

@@ -1,0 +1,33 @@
+:root {
+  /* Warm paper / storybook palette */
+  --paper: #fbf6ef;
+  --paper-warm: #f5ecdf;
+  --paper-deep: #efe2cc;
+  --ink: #3b2f2a;
+  --ink-soft: #5c4d45;
+  --ink-muted: #6f625a;
+  --forest: #4f6a4a;
+  --forest-dark: #3f5a3c;
+  --terracotta: #c86b4f;
+  --terracotta-dark: #ad563d;
+  --sun: #e6b86a;
+  --sun-soft: #f3d9a6;
+  --sky: #dbe8e3;
+  --line: #dccfb8;
+  --line-soft: #e8dcc8;
+  --white: #fffdf9;
+
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --shadow: 0 8px 24px rgba(59, 47, 42, 0.08);
+  --shadow-soft: 0 4px 12px rgba(59, 47, 42, 0.06);
+
+  --font-display: 'Fraunces', 'Noto Serif Devanagari', 'Noto Serif Kannada', Georgia, serif;
+  --font-body: 'Source Sans 3', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
+
+  --container: 1180px;
+  --transition: 220ms ease;
+}
