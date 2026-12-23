@@ -7,11 +7,11 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const m = getMessages(locale);
 const categories = [
-  { ...m.categories.items.coldDrinks, image: '/images/sbgs/cat-cold-drinks.svg' },
-  { ...m.categories.items.iceCreams, image: '/images/sbgs/cat-ice-creams.svg' },
-  { ...m.categories.items.snacks, image: '/images/sbgs/cat-snacks.svg' },
-  { ...m.categories.items.biscuits, image: '/images/sbgs/cat-biscuits.svg' },
-  { ...m.categories.items.chocolates, image: '/images/sbgs/cat-chocolates.svg' }
+  { ...m.categories.items.coldDrinks, image: '/images/sbgs/cat-cold-drinks.svg', photo: false },
+  { ...m.categories.items.iceCreams, image: '/images/catalogue/ice-creams.jpg', photo: true },
+  { ...m.categories.items.snacks, image: '/images/sbgs/cat-snacks.svg', photo: false },
+  { ...m.categories.items.biscuits, image: '/images/sbgs/cat-biscuits.svg', photo: false },
+  { ...m.categories.items.chocolates, image: '/images/catalogue/chocolates.jpg', photo: true }
 ];
 ---
 <section class="catalogue-hero">
@@ -46,8 +46,8 @@ const categories = [
       <div class="catalogue-grid">
         {categories.map((cat) => (
           <article class="catalogue-card card">
-            <div class="catalogue-card-media">
-              <img src={cat.image} alt="" loading="lazy" width="600" height="600" />
+            <div class:list={["catalogue-card-media", { "is-photo": cat.photo }]}>
+              <img src={cat.image} alt={cat.photo ? cat.name : ""} loading="lazy" width={cat.photo ? 1200 : 600} height={cat.photo ? 1400 : 600} />
             </div>
             <div class="catalogue-card-body">
               <h3>{cat.name}</h3>
@@ -152,6 +152,8 @@ const categories = [
     justify-content: center;
   }
   .catalogue-card-media img { width: 100%; height: 100%; object-fit: contain; }
+  .catalogue-card-media.is-photo { padding: 0; }
+  .catalogue-card-media.is-photo img { object-fit: cover; }
   .catalogue-card-body { padding: 20px 18px 22px; }
   .catalogue-card-body h3 { margin-bottom: 6px; font-size: 1.2rem; }
   .catalogue-card-body p { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.65; }

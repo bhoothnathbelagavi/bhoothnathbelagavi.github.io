@@ -18,7 +18,7 @@ interface Props {
 const { locale, title, description, path, image } = Astro.props;
 const m = getMessages(locale);
 const canonical = new URL(localePath(locale, path), siteConfig.siteUrl).toString();
-const ogImage = new URL(image || '/images/placeholders/og-cover.svg', siteConfig.siteUrl).toString();
+const ogImage = new URL(image || '/images/bhootnath/scenic-view.jpg', siteConfig.siteUrl).toString();
 
 const alternates = locales.map((l) => ({
   code: l.htmlLang,
