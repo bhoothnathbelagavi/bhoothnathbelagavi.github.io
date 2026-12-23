@@ -1,0 +1,31 @@
+{
+  "business": {
+    "id": "sbgs-belagavi"
+  },
+  "currency": "INR",
+  "datasetVersion": 1,
+  "files": {
+    "catalog": {
+      "count": 836,
+      "path": "catalog.b707690f.json"
+    },
+    "stock": {
+      "count": 836,
+      "path": "stock.ad5ad7cf.json"
+    },
+    "taxonomy": {
+      "path": "taxonomy.acbe16e1.json"
+    }
+  },
+  "images": {
+    "base": "/img/",
+    "ext": "webp",
+    "widths": [
+      300,
+      800
+    ]
+  },
+  "lastSyncAt": "2026-12-23T18:30:00+05:30",
+  "publishedAt": "2026-12-23T18:32:48+05:30",
+  "schemaVersion": 1
+}

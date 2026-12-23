@@ -25,18 +25,6 @@ const categories = [
 
 <section class="section section-paper">
   <div class="container">
-    <div class="catalogue-status card">
-      <div class="catalogue-status-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
-      </div>
-      <div>
-        <p class="catalogue-status-label">{m.catalogue.comingSoon}</p>
-        <h2 class="catalogue-status-heading">{m.catalogue.statusHeading}</h2>
-        <p class="catalogue-status-body">{m.catalogue.statusBody}</p>
-        <p class="catalogue-status-note">{m.catalogue.note}</p>
-      </div>
-    </div>
-
     <div class="catalogue-categories">
       <div class="section-heading">
         <p class="eyebrow">{m.categories.eyebrow}</p>
@@ -47,7 +35,7 @@ const categories = [
         {categories.map((cat) => (
           <article class="catalogue-card card">
             <div class:list={["catalogue-card-media", { "is-photo": cat.photo }]}>
-              <img src={cat.image} alt={cat.photo ? cat.name : ""} loading="lazy" width={cat.photo ? 1200 : 600} height={cat.photo ? 1400 : 600} />
+              <img src={cat.image} alt={cat.photo ? cat.name : ""} loading="lazy" width={cat.photo ? 1200 : 600} height={cat.photo ? 1200 : 600} />
             </div>
             <div class="catalogue-card-body">
               <h3>{cat.name}</h3>
@@ -58,23 +46,41 @@ const categories = [
       </div>
     </div>
 
-    <!--
-      Future CMS / catalogue integration point (intentionally isolated).
-      When the external catalogue CMS is ready, replace the placeholder below with:
-      <iframe
-        src="https://YOUR-CATALOGUE-URL.example"
-        title="SBGS product catalogue"
-        loading="lazy"
-        class="catalogue-iframe"
-      ></iframe>
-      Keep this container as the single integration point. Do not scatter catalogue logic across components.
-    -->
-    <div class="catalogue-embed card" id="catalogue-embed" data-catalogue-embed="future-cms-iframe">
-      <div class="catalogue-embed-inner">
-        <p class="catalogue-embed-label">Future catalogue integration</p>
-        <h3>Catalogue space reserved</h3>
-        <p>This area is reserved for the future catalogue integration (iframe). No product database or ordering is included in this version.</p>
+    <div class="catalogue-live" id="catalogue-live">
+      <div class="section-heading catalogue-live-heading">
+        <p class="eyebrow">Products</p>
+        <h2>Browse the catalogue</h2>
+        <p>Search products, filter by category and availability, and check the latest listed prices.</p>
       </div>
+
+      <!--
+        CMS catalogue integration point (modular, isolated).
+        - /cms/ is the vendored CMS runtime (static, from cms-catalogue repo).
+        - /config/site.config.json + /data/* are generated from POS exports.
+        - The host owns only this container + the two tags below; the CMS renders inside it.
+        - No reserved CMS URL params (cms_q/cms_cat/cms_av/cms_sort/cms-product) are used by the host.
+      -->
+      <link rel="stylesheet" href="/cms/styles/cms.css" />
+      <section
+        id="catalogue"
+        class="cms-root is-loading"
+        aria-label="Product catalogue"
+        data-locale={locale}
+      >
+        <p class="catalogue-fallback">The product catalogue needs JavaScript. If it does not appear, please call or visit the store.</p>
+      </section>
+      <noscript><style>.cms-root.is-loading{min-height:0}</style></noscript>
+      <script is:inline type="module">
+        import { mountCatalogue } from "/cms/cms.js";
+        const root = document.getElementById("catalogue");
+        const done = () => root && root.classList.remove("is-loading");
+        if (root) {
+          root.addEventListener("cms:ready", done, { once: true });
+          root.addEventListener("cms:error", done, { once: true });
+          setTimeout(done, 20000);
+          mountCatalogue(root);
+        }
+      </script>
     </div>
   </div>
 </section>
@@ -94,48 +100,6 @@ const categories = [
     color: var(--ink-soft);
     max-width: 680px;
     margin-bottom: 28px;
-  }
-  .catalogue-status {
-    padding: 28px;
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-    background: #fbf1e4;
-    border-color: #ecd8bf;
-    margin-bottom: 48px;
-  }
-  .catalogue-status-icon {
-    width: 54px;
-    height: 54px;
-    border-radius: 14px;
-    background: #f3e3cf;
-    color: var(--terracotta);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .catalogue-status-label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--terracotta-dark);
-    margin-bottom: 6px;
-  }
-  .catalogue-status-heading {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    margin-bottom: 10px;
-  }
-  .catalogue-status-body {
-    color: var(--ink-soft);
-    margin-bottom: 10px;
-    max-width: 760px;
-  }
-  .catalogue-status-note {
-    color: var(--ink-muted);
-    font-size: 0.92rem;
-    margin: 0;
   }
   .catalogue-grid {
     display: grid;
@@ -157,32 +121,15 @@ const categories = [
   .catalogue-card-body { padding: 20px 18px 22px; }
   .catalogue-card-body h3 { margin-bottom: 6px; font-size: 1.2rem; }
   .catalogue-card-body p { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.65; }
-  .catalogue-embed {
-    margin-top: 40px;
-    padding: 28px;
-    border-style: dashed;
-    border-color: #d8c8ad;
-    background: #fbf8f2;
-  }
-  .catalogue-embed-inner {
-    max-width: 700px;
-  }
-  .catalogue-embed-label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    margin-bottom: 8px;
-  }
-  .catalogue-embed h3 { margin-bottom: 8px; }
-  .catalogue-embed p { color: var(--ink-soft); margin: 0; }
+  .catalogue-live { margin-top: 48px; }
+  .catalogue-live-heading { margin-bottom: 18px; }
+  .cms-root.is-loading { min-height: 100vh; }
+  .catalogue-fallback { color: var(--ink-soft); margin: 0; padding: 16px 0; }
   @media (max-width: 1100px) {
     .catalogue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 700px) {
     .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .catalogue-status { flex-direction: column; }
   }
   @media (max-width: 440px) {
     .catalogue-grid { grid-template-columns: 1fr; }
