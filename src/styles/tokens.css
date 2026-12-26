@@ -1,33 +1,117 @@
 :root {
-  /* Palette tuned to the SBGS logo (warm peach, dark brown, soft cream) */
-  --paper: #fbf7f3;
-  --paper-warm: #f6efe8;
-  --paper-deep: #efe3d6;
-  --ink: #2f2522;
-  --ink-soft: #5a4a44;
-  --ink-muted: #72645d;
-  --forest: #7a5a45;       /* warm brown (logo-aligned) */
-  --forest-dark: #5a3d2d;  /* deep brown */
-  --terracotta: #d89a78;   /* peach/terracotta from logo */
-  --terracotta-dark: #bf7a5a;
-  --sun: #efc7aa;
-  --sun-soft: #f7e1d2;
-  --sky: #efe7df;
-  --line: #e2d3c6;
-  --line-soft: #eaded2;
-  --white: #fffaf8;
+  /* Layered Nature & Paper — core palette (approved) */
+  --color-paper: #FAF3E5;      /* paper cream */
+  --color-forest: #315B43;     /* primary brand / nature */
+  --color-forest-deep: #243F31;/* derived: accessible hover/active */
+  --color-sage: #8BAF70;       /* secondary nature / foliage */
+  --color-sage-soft: #DCE8D2;  /* derived: gentle sage wash */
+  --color-ochre: #E6A04B;      /* highlight / sun */
+  --color-ochre-soft: #F6E2C6; /* derived: warm highlight wash */
+  --color-terracotta: #D9785D; /* warm accent (SBGS warmth) */
+  --color-terracotta-deep: #BE5F45; /* derived: hover/pressed */
+  --color-earth: #665044;      /* text/details */
 
-  --radius-sm: 8px;
-  --radius: 16px;
-  --radius-lg: 28px;
+  /* Derived neutrals (paper/ink tints) */
+  --color-ink: #2E2A24;        /* primary reading ink */
+  --color-ink-soft: #5A4E43;   /* secondary text */
+  --color-ink-muted: #6E6257;  /* muted/meta (checked on cream) */
+  --color-paper-warm: #F2E8D8; /* warm paper */
+  --color-paper-deep: #E8D9C4; /* deeper paper */
+  --color-paper-mist: #F7F1E6; /* light alternate surface */
+  --color-white: #FFFDF9;      /* clean card surface */
+
+  /* Semantic surfaces */
+  --bg-page: var(--color-paper);
+  --bg-paper: var(--color-paper);
+  --bg-paper-warm: var(--color-paper-warm);
+  --bg-paper-deep: var(--color-paper-deep);
+  --bg-surface: var(--color-white);
+  --bg-surface-alt: var(--color-paper-mist);
+  --bg-surface-tint: #F4EBDD;
+  --bg-overlay: rgba(46, 42, 36, 0.46);
+  --bg-hero-scrim-top: rgba(34, 40, 32, 0.22);
+  --bg-hero-scrim-bottom: rgba(34, 40, 32, 0.62);
+
+  /* Semantic text */
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-soft);
+  --text-muted: var(--color-ink-muted);
+  --text-inverse: #FFF9F1;
+  --text-brand: var(--color-forest);
+  --text-accent: #A85A43; /* derived terracotta for text on light bg */
+
+  /* Borders */
+  --border-subtle: #E6DACA;
+  --border-default: #D8C8B2;
+  --border-strong: #BFA98D;
+  --border-accent: rgba(49, 91, 67, 0.28);
+
+  /* Actions */
+  --action-primary-bg: var(--color-forest);
+  --action-primary-fg: #FBF7F0;
+  --action-primary-hover: var(--color-forest-deep);
+  --action-secondary-bg: transparent;
+  --action-secondary-fg: var(--color-forest);
+  --action-secondary-border: var(--color-forest);
+  --action-secondary-hover-bg: var(--color-forest);
+  --action-secondary-hover-fg: #FBF7F0;
+  --link: var(--color-forest);
+  --link-hover: #A85A43;
+
+  /* Focus / state */
+  --focus-ring: #1F5A3A;
+  --focus-ring-offset: 3px;
+  --state-selected-bg: #E7EFE0;
+  --state-disabled: #A79C90;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius: 14px;
+  --radius-md: 14px;
+  --radius-lg: 26px;
   --radius-pill: 999px;
 
-  --shadow: 0 8px 24px rgba(47, 37, 34, 0.08);
-  --shadow-soft: 0 4px 12px rgba(47, 37, 34, 0.06);
+  /* Depth */
+  --shadow-paper: 0 2px 6px rgba(70, 52, 36, 0.05), 0 10px 24px rgba(70, 52, 36, 0.06);
+  --shadow-paper-lift: 0 6px 14px rgba(70, 52, 36, 0.08), 0 18px 36px rgba(70, 52, 36, 0.08);
+  --shadow-soft: 0 2px 10px rgba(70, 52, 36, 0.06);
 
+  /* Typography */
   --font-display: 'Fraunces', 'Noto Serif Devanagari', 'Noto Serif Kannada', Georgia, serif;
   --font-body: 'Source Sans 3', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
 
+  /* Layout / motion */
   --container: 1180px;
   --transition: 220ms ease;
+  --transition-slow: 360ms ease;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 96px;
+
+  /* Backward-compatible aliases (legacy component refs) */
+  --paper: var(--bg-paper);
+  --paper-warm: var(--bg-paper-warm);
+  --paper-deep: var(--bg-paper-deep);
+  --ink: var(--text-primary);
+  --ink-soft: var(--text-secondary);
+  --ink-muted: var(--text-muted);
+  --forest: var(--color-forest);
+  --forest-dark: var(--color-forest-deep);
+  --terracotta: var(--color-terracotta);
+  --terracotta-dark: var(--color-terracotta-deep);
+  --sun: var(--color-ochre);
+  --sun-soft: var(--color-ochre-soft);
+  --sky: #EAF0E6;
+  --line: var(--border-default);
+  --line-soft: var(--border-subtle);
+  --white: var(--bg-surface);
+  --shadow: var(--shadow-paper);
 }

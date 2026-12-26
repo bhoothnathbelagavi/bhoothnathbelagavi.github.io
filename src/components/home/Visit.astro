@@ -2,13 +2,14 @@
 import { getMessages } from '@/content/messages';
 import { siteConfig } from '@/content/site';
 import type { Locale } from '@/types/content';
+import SectionDivider from '@/components/decor/SectionDivider.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const m = getMessages(locale);
 // Configurable embed query. Update if a precise embed/place ID is confirmed.
 const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Karnataka&output=embed';
 ---
-<section class="section section-paper" id="visit">
+<section class="section section-paper visit" id="visit">
   <div class="container">
     <div class="section-heading">
       <p class="eyebrow">{m.visit.eyebrow}</p>
@@ -17,7 +18,7 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
     </div>
 
     <div class="visit-grid">
-      <div class="visit-card card">
+      <div class="visit-card paper-panel">
         <div class="visit-card-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.7"/></svg>
         </div>
@@ -30,7 +31,7 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
         </a>
       </div>
 
-      <div class="visit-card card">
+      <div class="visit-card paper-panel">
         <div class="visit-card-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17h18M5 17l2-7h10l2 7"/><circle cx="8.5" cy="17" r="2"/><circle cx="15.5" cy="17" r="2"/></svg>
         </div>
@@ -43,7 +44,7 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
         </ul>
       </div>
 
-      <div class="visit-card card">
+      <div class="visit-card paper-panel">
         <div class="visit-card-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18v10H3z"/><path d="M7 12h.01M17 12h.01M12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
         </div>
@@ -57,7 +58,7 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
         <p class="visit-note-small">{m.visit.feeHours}</p>
       </div>
 
-      <div class="visit-card card">
+      <div class="visit-card paper-panel">
         <div class="visit-card-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
         </div>
@@ -72,7 +73,7 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
       </div>
     </div>
 
-    <div class="visit-disclaimer card">
+    <div class="visit-disclaimer paper-panel">
       <div class="visit-disclaimer-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M12 7h.01" stroke-linecap="round"/></svg>
       </div>
@@ -82,7 +83,7 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
       </div>
     </div>
 
-    <div class="visit-map card" id="map">
+    <div class="visit-map paper-panel" id="map">
       <div class="visit-map-header">
         <div>
           <p class="eyebrow">{m.visit.locationTitle}</p>
@@ -103,6 +104,7 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
       </div>
     </div>
   </div>
+  <SectionDivider variant="hills" position="bottom" fill="var(--bg-paper-warm)" accent="var(--color-sage)" />
 </section>
 
 <script>
@@ -131,6 +133,7 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
 </script>
 
 <style>
+  .visit { overflow: clip; padding-bottom: calc(var(--space-9) + 24px); }
   .visit-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -139,28 +142,30 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
   }
   .visit-card {
     padding: 28px 24px;
+    background: linear-gradient(180deg, var(--bg-surface), #FBF6EE);
   }
   .visit-card-icon {
     width: 52px;
     height: 52px;
     border-radius: 14px;
-    background: #f3e8d5;
-    color: var(--forest);
+    background: #EAF1E4;
+    color: var(--color-forest);
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 18px;
+    border: 1px solid rgba(49,91,67,0.1);
   }
   .visit-card h3 {
     margin-bottom: 10px;
   }
   .visit-card p {
-    color: var(--ink-soft);
+    color: var(--text-secondary);
     font-size: 0.96rem;
     margin-bottom: 14px;
   }
   .visit-highlight {
-    color: var(--forest-dark) !important;
+    color: var(--color-forest) !important;
     font-weight: 600;
   }
   .visit-btn {
@@ -178,7 +183,7 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
   .visit-list li {
     position: relative;
     padding-left: 18px;
-    color: var(--ink-soft);
+    color: var(--text-secondary);
     font-size: 0.94rem;
     line-height: 1.7;
   }
@@ -189,7 +194,7 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
     top: 0.7em;
     width: 7px;
     height: 7px;
-    background: var(--sun);
+    background: var(--color-sage);
     border-radius: 50%;
   }
   .visit-fees {
@@ -203,21 +208,21 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
   .visit-fees li {
     display: flex;
     gap: 12px;
-    align-items: baseline;
-    color: var(--ink-soft);
+    align-items: flex-start;
+    color: var(--text-secondary);
     font-size: 0.94rem;
   }
   .fee-dot {
     width: 7px;
     height: 7px;
-    background: var(--terracotta);
+    background: var(--color-ochre);
     border-radius: 50%;
-    margin-top: 0.6em;
+    margin-top: 0.55em;
     flex-shrink: 0;
   }
   .visit-note-small {
     font-size: 0.86rem !important;
-    color: var(--ink-muted) !important;
+    color: var(--text-muted) !important;
     margin-bottom: 0 !important;
   }
   .visit-disclaimer {
@@ -225,27 +230,28 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
     display: flex;
     gap: 18px;
     align-items: flex-start;
-    background: #fbf1e4;
-    border-color: #ecd8bf;
+    background: #FBF3E8;
+    border-color: #EBDCC6;
     margin-bottom: 24px;
   }
   .visit-disclaimer-icon {
-    color: var(--terracotta);
+    color: var(--color-terracotta);
     flex-shrink: 0;
     margin-top: 2px;
   }
   .visit-disclaimer-title {
     font-weight: 700;
-    color: var(--ink);
+    color: var(--text-primary);
     margin-bottom: 6px;
   }
   .visit-disclaimer p:last-child {
-    color: var(--ink-soft);
+    color: var(--text-secondary);
     font-size: 0.95rem;
     margin: 0;
   }
   .visit-map {
     padding: 28px;
+    background: linear-gradient(180deg, var(--bg-surface), #FBF7EF);
   }
   .visit-map-header {
     display: flex;
@@ -257,10 +263,10 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
   }
   .visit-map-header h3 { margin-top: 4px; }
   .map-frame {
-    border-radius: 14px;
+    border-radius: 12px;
     overflow: hidden;
-    border: 1px solid var(--line-soft);
-    background: #e9e0cf;
+    border: 1px solid var(--border-subtle);
+    background: #E7DDC8;
     min-height: 380px;
   }
   .map-placeholder {
@@ -270,11 +276,11 @@ const mapEmbedSrc = 'https://www.google.com/maps?q=Bhootnath+Temple+Belagavi+Kar
     justify-content: center;
     padding: 32px;
     background:
-      linear-gradient(180deg, #e8dfcc 0%, #ddd0b5 100%);
+      linear-gradient(180deg, #EAE2CF 0%, #DDD2BB 100%);
   }
   .map-placeholder-inner {
     text-align: center;
-    color: var(--ink-soft);
+    color: var(--text-secondary);
     display: flex;
     flex-direction: column;
     align-items: center;

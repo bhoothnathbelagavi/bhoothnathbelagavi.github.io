@@ -26,27 +26,27 @@ const heroLabels = JSON.stringify({
         <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#d9a07a"/>
-              <stop offset="45%" stop-color="#f0d2be"/>
-              <stop offset="100%" stop-color="#fbf2ea"/>
+              <stop offset="0%" stop-color="#EBCB9A"/>
+              <stop offset="45%" stop-color="#F3E4CF"/>
+              <stop offset="100%" stop-color="#FAF3E5"/>
             </linearGradient>
             <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#a08a76"/>
-              <stop offset="100%" stop-color="#7a6a5a"/>
+              <stop offset="0%" stop-color="#8FA87A"/>
+              <stop offset="100%" stop-color="#6E8A62"/>
             </linearGradient>
             <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#8a6a58"/>
-              <stop offset="100%" stop-color="#6a5446"/>
+              <stop offset="0%" stop-color="#6A7E5E"/>
+              <stop offset="100%" stop-color="#4E6548"/>
             </linearGradient>
           </defs>
           <rect width="1600" height="900" fill="url(#skyG)"/>
-          <circle cx="1180" cy="260" r="70" fill="#f0c8a8" opacity="0.9"/>
-          <path d="M0 520 C 180 470, 320 430, 520 470 C 700 505, 860 420, 1040 450 C 1220 480, 1380 430, 1600 470 L 1600 900 L 0 900 Z" fill="url(#hill1)" opacity="0.85"/>
+          <circle cx="1180" cy="250" r="68" fill="#E6A04B" opacity="0.82"/>
+          <path d="M0 520 C 180 470, 320 430, 520 470 C 700 505, 860 420, 1040 450 C 1220 480, 1380 430, 1600 470 L 1600 900 L 0 900 Z" fill="url(#hill1)" opacity="0.82"/>
           <path d="M0 620 C 160 590, 320 560, 500 590 C 720 630, 860 560, 1080 585 C 1260 605, 1420 580, 1600 600 L 1600 900 L 0 900 Z" fill="url(#hill2)"/>
-          <path d="M620 620 L700 500 L760 560 L840 430 L940 620 Z" fill="#7a5e4a" opacity="0.55"/>
-          <path d="M260 700 C 340 660, 420 660, 500 700" fill="none" stroke="#8a6a58" stroke-width="3" opacity="0.4"/>
-          <path d="M980 720 C 1080 670, 1180 670, 1280 720" fill="none" stroke="#8a6a58" stroke-width="3" opacity="0.35"/>
-          <text x="800" y="820" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#6a5446" opacity="0.7">Original Bhootnath panorama will appear here</text>
+          <path d="M620 620 L700 500 L760 560 L840 430 L940 620 Z" fill="#665044" opacity="0.45"/>
+          <path d="M260 700 C 340 660, 420 660, 500 700" fill="none" stroke="#665044" stroke-width="3" opacity="0.28"/>
+          <path d="M980 720 C 1080 670, 1180 670, 1280 720" fill="none" stroke="#665044" stroke-width="3" opacity="0.24"/>
+          <text x="800" y="820" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#665044" opacity="0.62">Original Bhootnath panorama will appear here</text>
         </svg>
       </div>
       <div class="hero-fallback-label">
@@ -79,6 +79,12 @@ const heroLabels = JSON.stringify({
     </div>
 
     <p class="sr-only" data-hero-status role="status"></p>
+    <div class="hero-paper-edge" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <path d="M0,90 L0,52 C70,42 120,24 190,32 C270,42 330,18 410,26 C500,36 560,56 650,42 C740,28 820,10 910,20 C1000,30 1070,52 1150,40 C1230,28 1320,22 1440,34 L1440,90 Z" fill="rgba(250,243,229,0.55)"/>
+        <path d="M0,90 L0,66 C90,60 150,48 230,54 C320,60 390,40 480,44 C570,48 640,64 730,54 C820,44 900,32 990,38 C1080,44 1160,58 1240,50 C1320,42 1390,46 1440,50 L1440,90 Z" fill="var(--bg-paper)"/>
+      </svg>
+    </div>
   </div>
 </section>
 
@@ -286,8 +292,8 @@ const heroLabels = JSON.stringify({
 <style>
   .hero {
     position: relative;
-    background: #d8b89e;
-    color: #fffaf6;
+    background: #8B9E7A;
+    color: var(--text-inverse);
   }
   .hero-media {
     position: relative;
@@ -296,7 +302,7 @@ const heroLabels = JSON.stringify({
     flex-direction: column;
     justify-content: flex-end;
     overflow: hidden;
-    background: #cfa98d;
+    background: #9AAB8A;
   }
   .hero-fallback {
     position: absolute;
@@ -319,8 +325,8 @@ const heroLabels = JSON.stringify({
     display: flex;
   }
   .hero-fallback-badge {
-    background: rgba(59, 47, 42, 0.55);
-    color: #fff8ef;
+    background: rgba(46, 42, 36, 0.48);
+    color: #FFF9F1;
     padding: 8px 14px;
     border-radius: 999px;
     font-size: 0.8rem;
@@ -338,41 +344,41 @@ const heroLabels = JSON.stringify({
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(to top, rgba(30, 22, 18, 0.62) 0%, rgba(30, 22, 18, 0.28) 28%, rgba(30, 22, 18, 0.10) 55%, rgba(30, 22, 18, 0.18) 100%),
-      linear-gradient(to right, rgba(30, 22, 18, 0.30) 0%, rgba(30, 22, 18, 0.0) 55%);
+      linear-gradient(to top, rgba(30, 36, 28, 0.68) 0%, rgba(30, 36, 28, 0.30) 28%, rgba(30, 36, 28, 0.08) 55%, rgba(30, 36, 28, 0.22) 100%),
+      linear-gradient(to right, rgba(30, 36, 28, 0.38) 0%, rgba(30, 36, 28, 0.0) 55%);
     pointer-events: none;
   }
   .hero-content {
     position: relative;
     z-index: 2;
-    padding: 120px 24px 96px;
-    max-width: 620px;
+    padding: 128px 24px 118px;
+    max-width: 640px;
     margin-left: max(24px, calc((100vw - var(--container)) / 2));
     margin-right: auto;
   }
   .hero-eyebrow {
-    color: rgba(255, 246, 238, 0.88);
+    color: rgba(255, 249, 241, 0.9);
     font-size: 0.8rem;
     margin-bottom: 14px;
   }
   .hero-eyebrow::before {
-    background: #f0c8a8;
+    background: linear-gradient(90deg, var(--color-ochre), #F2D39A);
   }
   .hero-heading {
-    color: #fffaf6;
-    max-width: 620px;
-    margin-bottom: 14px;
-    font-size: clamp(2rem, 5vw, 3.6rem);
-    line-height: 1.1;
-    text-shadow: 0 2px 18px rgba(0,0,0,0.2);
+    color: #FFF9F1;
+    max-width: 640px;
+    margin-bottom: 16px;
+    font-size: clamp(2.1rem, 5.2vw, 3.9rem);
+    line-height: 1.08;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.22);
   }
   .hero-description {
-    font-size: clamp(0.96rem, 1.6vw, 1.08rem);
-    max-width: 480px;
-    line-height: 1.75;
-    color: rgba(255, 248, 240, 0.9);
-    margin-bottom: 24px;
-    text-shadow: 0 1px 10px rgba(0,0,0,0.15);
+    font-size: clamp(0.98rem, 1.6vw, 1.1rem);
+    max-width: 500px;
+    line-height: 1.8;
+    color: rgba(255, 249, 241, 0.92);
+    margin-bottom: 28px;
+    text-shadow: 0 1px 10px rgba(0,0,0,0.16);
   }
   .hero-actions {
     display: flex;
@@ -381,15 +387,15 @@ const heroLabels = JSON.stringify({
     align-items: center;
   }
   .hero-btn {
-    padding: 12px 22px;
+    padding: 12px 24px;
     font-size: 0.94rem;
-    min-height: 44px;
+    min-height: 46px;
   }
   .hero-controls {
     position: absolute;
     left: max(24px, calc((100vw - var(--container)) / 2));
     right: max(24px, calc((100vw - var(--container)) / 2));
-    bottom: 24px;
+    bottom: 38px;
     z-index: 3;
     display: flex;
     justify-content: space-between;
@@ -403,42 +409,54 @@ const heroLabels = JSON.stringify({
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(30, 22, 18, 0.28);
-    color: #fff8ef;
-    padding: 8px 14px;
+    background: rgba(38, 43, 34, 0.32);
+    color: #FFF9F1;
+    padding: 9px 16px;
     border-radius: 999px;
     font-size: 0.82rem;
     backdrop-filter: blur(6px);
-    border: 1px solid rgba(255,250,246,0.14);
+    border: 1px solid rgba(255,249,241,0.16);
   }
-  .hero-scene-label { color: rgba(255,246,238,0.78); }
+  .hero-scene-label { color: rgba(255,249,241,0.78); letter-spacing: 0.02em; }
   .hero-scene-value { font-weight: 600; }
   .hero-pause {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: rgba(30, 22, 18, 0.28);
-    color: #fffaf6;
-    border: 1px solid rgba(255, 250, 246, 0.22);
+    background: rgba(38, 43, 34, 0.32);
+    color: #FFF9F1;
+    border: 1px solid rgba(255, 249, 241, 0.24);
     padding: 9px 16px;
     border-radius: 999px;
     font-size: 0.84rem;
     font-weight: 600;
-    min-height: 42px;
+    min-height: 44px;
     backdrop-filter: blur(6px);
   }
   .hero-pause:hover {
-    background: rgba(251, 246, 239, 0.26);
+    background: rgba(250, 243, 229, 0.2);
+  }
+  .hero-pause:focus-visible {
+    outline-color: #FFF9F1;
   }
   .hero-pause-icon {
     font-size: 0.8rem;
     width: 1.2em;
     text-align: center;
   }
+  .hero-paper-edge {
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 84px;
+    z-index: 3;
+    pointer-events: none;
+    line-height: 0;
+  }
+  .hero-paper-edge svg { width: 100%; height: 100%; display: block; }
   @media (max-width: 720px) {
-    .hero-media { min-height: 100vh; min-height: 100dvh; }
+    .hero-media { min-height: 100vh; min-height: 100svh; }
     .hero-content {
-      padding: 96px 20px 112px;
+      padding: 104px 20px 128px;
       margin-left: 0;
       margin-right: 0;
       max-width: none;
@@ -447,7 +465,8 @@ const heroLabels = JSON.stringify({
     .hero-controls {
       left: 20px;
       right: 20px;
-      bottom: 18px;
+      bottom: 52px;
     }
+    .hero-paper-edge { height: 56px; }
   }
 </style>

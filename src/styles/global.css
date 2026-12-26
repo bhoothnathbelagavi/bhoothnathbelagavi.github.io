@@ -28,9 +28,14 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 18px;
-  line-height: 1.7;
-  color: var(--ink);
-  background: var(--paper);
+  line-height: 1.75;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(rgba(102, 80, 68, 0.018) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(49, 91, 67, 0.012) 0.7px, transparent 0.7px);
+  background-position: 0 0, 12px 12px;
+  background-size: 24px 24px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -43,13 +48,13 @@ svg {
 }
 
 a {
-  color: var(--forest-dark);
+  color: var(--link);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--terracotta-dark);
+  color: var(--link-hover);
 }
 
 p, h1, h2, h3, h4, h5, h6 {
@@ -78,14 +83,14 @@ input, select {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  line-height: 1.2;
+  line-height: 1.15;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
-h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.08; }
-h2 { font-size: clamp(1.8rem, 4.5vw, 3rem); }
-h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
+h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.06; }
+h2 { font-size: clamp(1.85rem, 4.5vw, 3.1rem); }
+h3 { font-size: clamp(1.2rem, 2.5vw, 1.55rem); }
 
 .container {
   width: min(100% - 48px, var(--container));
@@ -93,48 +98,60 @@ h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
 }
 
 .section {
-  padding: 88px 0;
+  padding: var(--space-9) 0;
+  position: relative;
 }
 
 .section-warm {
-  background: var(--paper-warm);
+  background-color: var(--bg-paper-warm);
 }
 
 .section-paper {
-  background: var(--paper);
+  background-color: var(--bg-paper);
+}
+
+.section-deep {
+  background-color: var(--bg-paper-deep);
 }
 
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--forest);
-  margin-bottom: 18px;
+  color: var(--color-forest);
+  margin-bottom: var(--space-4);
 }
 
 .eyebrow::before {
   content: '';
   display: inline-block;
-  width: 28px;
+  width: 30px;
   height: 2px;
-  background: var(--terracotta);
+  background: linear-gradient(90deg, var(--color-ochre), var(--color-sage));
   border-radius: 2px;
   flex-shrink: 0;
 }
 
 .section-heading {
   max-width: 720px;
-  margin-bottom: 40px;
+  margin-bottom: var(--space-7);
 }
 
 .section-heading p {
-  margin-top: 18px;
-  color: var(--ink-soft);
-  font-size: 1.08rem;
+  margin-top: var(--space-4);
+  color: var(--text-secondary);
+  font-size: 1.06rem;
+  line-height: 1.8;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.85;
 }
 
 .btn {
@@ -145,12 +162,13 @@ h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
   padding: 14px 28px;
   border-radius: var(--radius-pill);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.98rem;
   text-decoration: none;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
   white-space: nowrap;
   min-height: 48px;
+  position: relative;
 }
 
 .btn:hover {
@@ -162,49 +180,57 @@ a:focus-visible,
 button:focus-visible,
 select:focus-visible,
 input:focus-visible {
-  outline: 3px solid var(--sun);
-  outline-offset: 3px;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .btn-primary {
-  background: var(--terracotta);
-  color: #fffaf6;
-  box-shadow: 0 4px 14px rgba(200, 107, 79, 0.2);
+  background: var(--action-primary-bg);
+  color: var(--action-primary-fg);
+  box-shadow: 0 4px 14px rgba(49, 91, 67, 0.16);
 }
 
 .btn-primary:hover {
-  background: var(--terracotta-dark);
-  color: #fffaf6;
+  background: var(--action-primary-hover);
+  color: var(--action-primary-fg);
 }
 
 .btn-secondary {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--ink);
+  background: var(--action-secondary-bg);
+  color: var(--action-secondary-fg);
+  border-color: var(--action-secondary-border);
 }
 
 .btn-secondary:hover {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--action-secondary-hover-bg);
+  color: var(--action-secondary-hover-fg);
 }
 
 .btn-ghost-light {
-  background: rgba(251, 246, 239, 0.16);
-  color: #fffaf6;
-  border-color: rgba(255, 250, 246, 0.7);
+  background: rgba(250, 243, 229, 0.14);
+  color: var(--text-inverse);
+  border-color: rgba(255, 249, 241, 0.68);
   backdrop-filter: blur(4px);
 }
 
 .btn-ghost-light:hover {
-  background: rgba(251, 246, 239, 0.28);
-  color: #fffaf6;
+  background: rgba(250, 243, 229, 0.26);
+  color: var(--text-inverse);
 }
 
 .card {
-  background: var(--white);
-  border: 1px solid var(--line-soft);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius);
   box-shadow: var(--shadow-soft);
+}
+
+.paper-surface {
+  background-color: var(--bg-surface);
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0)),
+    radial-gradient(rgba(102, 80, 68, 0.015) 0.7px, transparent 0.7px);
+  background-size: auto, 20px 20px;
 }
 
 .sr-only {
@@ -235,11 +261,27 @@ input:focus-visible {
   width: auto;
   height: auto;
   padding: 14px 20px;
-  background: var(--white);
-  color: var(--ink);
+  background: var(--bg-surface);
+  color: var(--text-primary);
   border-radius: var(--radius-sm);
-  border: 2px solid var(--forest);
-  box-shadow: var(--shadow);
+  border: 2px solid var(--color-forest);
+  box-shadow: var(--shadow-paper);
+}
+
+/* Reusable paper panel */
+.paper-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-paper);
+}
+
+/* Small organic accent line */
+.accent-rule {
+  width: 64px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--color-forest), var(--color-sage), var(--color-ochre));
 }
 
 @media (max-width: 720px) {

@@ -69,7 +69,7 @@ const placeSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6efe8" />
+    <meta name="theme-color" content="#FAF3E5" />
     <meta name="robots" content="index,follow" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="canonical" href={canonical} />
@@ -78,7 +78,7 @@ const placeSchema = {
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={locale === 'en' ? 'en_IN' : locale === 'kn' ? 'kn_IN' : locale === 'hi' ? 'hi_IN' : 'mr_IN'} />
-    <meta property="og:site_name" content={siteConfig.businessName} />
+    <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -88,6 +88,7 @@ const placeSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
+    <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />

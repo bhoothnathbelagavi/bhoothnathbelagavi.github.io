@@ -13,7 +13,7 @@ const items = [
   { key: 'chocolates', ...m.categories.items.chocolates, image: '/images/sbgs/cat-chocolates.svg' }
 ];
 ---
-<section class="section section-paper" id="categories">
+<section class="section section-paper categories" id="categories">
   <div class="container">
     <div class="categories-header">
       <div class="section-heading">
@@ -26,7 +26,7 @@ const items = [
 
     <div class="categories-grid">
       {items.map((item) => (
-        <article class="category-card card">
+        <article class="category-card">
           <div class="category-media">
             <img src={item.image} alt="" loading="lazy" width="600" height="600" />
           </div>
@@ -42,6 +42,7 @@ const items = [
 </section>
 
 <style>
+  .categories { background-color: var(--bg-paper); }
   .categories-header {
     display: flex;
     justify-content: space-between;
@@ -55,23 +56,28 @@ const items = [
   .categories-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 22px;
+    gap: 20px;
   }
   .category-card {
     overflow: hidden;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
     transition: transform var(--transition), box-shadow var(--transition);
   }
   .category-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-paper);
   }
   .category-media {
-    background: #f3e8d5;
+    background: linear-gradient(180deg, #F6EFDF, #EFE5D2);
     aspect-ratio: 1;
-    padding: 18px;
+    padding: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-bottom: 1px solid var(--border-subtle);
   }
   .category-media img {
     width: 100%;
@@ -79,21 +85,22 @@ const items = [
     object-fit: contain;
   }
   .category-body {
-    padding: 20px 18px 22px;
+    padding: 18px 16px 20px;
   }
   .category-body h3 {
     margin-bottom: 6px;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
+    color: var(--text-primary);
   }
   .category-body p {
-    color: var(--ink-soft);
-    font-size: 0.92rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
     line-height: 1.65;
   }
   .categories-note {
     margin-top: 24px;
-    font-size: 0.88rem;
-    color: var(--ink-muted);
+    font-size: 0.86rem;
+    color: var(--text-muted);
   }
   @media (max-width: 1100px) {
     .categories-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

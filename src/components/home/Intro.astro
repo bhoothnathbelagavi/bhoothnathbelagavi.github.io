@@ -1,6 +1,8 @@
 ---
 import { getMessages } from '@/content/messages';
 import type { Locale } from '@/types/content';
+import SectionDivider from '@/components/decor/SectionDivider.astro';
+import PaperMotif from '@/components/decor/PaperMotif.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const m = getMessages(locale);
@@ -13,6 +15,9 @@ const groups = [
 ---
 <section class="intro section section-paper">
   <div class="container intro-inner">
+    <div class="intro-motif" aria-hidden="true">
+      <PaperMotif variant="contour" size={52} />
+    </div>
     <p class="eyebrow">{m.intro.eyebrow}</p>
     <h2 class="intro-heading">
       <span class="intro-line">{m.intro.heading}</span>
@@ -28,15 +33,25 @@ const groups = [
       ))}
     </ul>
   </div>
+  <SectionDivider variant="hills-soft" position="bottom" fill="var(--bg-paper-warm)" accent="var(--color-sage)" />
 </section>
 
 <style>
   .intro {
     text-align: center;
     position: relative;
+    padding-bottom: calc(var(--space-9) + 24px);
+    overflow: clip;
   }
   .intro-inner {
     max-width: 860px;
+    position: relative;
+  }
+  .intro-motif {
+    color: var(--color-sage);
+    opacity: 0.7;
+    margin: 0 auto 8px;
+    width: fit-content;
   }
   .intro .eyebrow {
     justify-content: center;
@@ -45,9 +60,9 @@ const groups = [
   .intro .eyebrow::after {
     content: '';
     display: inline-block;
-    width: 28px;
+    width: 30px;
     height: 2px;
-    background: var(--terracotta);
+    background: linear-gradient(90deg, var(--color-sage), var(--color-ochre));
     border-radius: 2px;
   }
   .intro-heading {
@@ -57,20 +72,20 @@ const groups = [
     display: block;
   }
   .intro-line.accent {
-    color: var(--forest);
+    color: var(--color-forest);
     font-style: italic;
   }
   .intro-body {
     font-size: 1.12rem;
-    color: var(--ink-soft);
+    color: var(--text-secondary);
     max-width: 700px;
     margin: 0 auto 32px;
-    line-height: 1.85;
+    line-height: 1.9;
   }
   .intro-groups {
     display: flex;
     justify-content: center;
-    gap: 12px 20px;
+    gap: 12px 16px;
     flex-wrap: wrap;
     list-style: none;
     padding: 0;
@@ -80,14 +95,15 @@ const groups = [
     align-items: center;
     gap: 10px;
     padding: 10px 20px;
-    background: var(--paper-warm);
-    border: 1px solid var(--line-soft);
+    background: rgba(255,253,249,0.7);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-pill);
-    color: var(--ink-soft);
+    color: var(--text-secondary);
     font-weight: 600;
+    box-shadow: 0 1px 3px rgba(70,52,36,0.04);
   }
   .intro-group-icon {
-    color: var(--terracotta);
+    color: var(--color-terracotta);
     font-size: 0.95rem;
   }
 </style>

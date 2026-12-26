@@ -2,6 +2,7 @@
 import { getMessages } from '@/content/messages';
 import { localePath } from '@/lib/i18n';
 import type { Locale } from '@/types/content';
+import SectionDivider from '@/components/decor/SectionDivider.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -16,14 +17,15 @@ const categories = [
 ---
 <section class="catalogue-hero">
   <div class="container catalogue-hero-inner">
-    <p class="eyebrow">{m.meta.siteName} / SBGS</p>
+    <p class="eyebrow">{m.meta.siteName} / {m.footer.businessName}</p>
     <h1>{m.catalogue.title}</h1>
     <p class="catalogue-lead">{m.catalogue.description}</p>
     <a class="btn btn-secondary" href={localePath(locale, '/')}>{m.catalogue.backHome}</a>
   </div>
+  <SectionDivider variant="hills-soft" position="bottom" fill="var(--bg-paper)" accent="var(--color-sage)" />
 </section>
 
-<section class="section section-paper">
+<section class="section section-paper catalogue-main">
   <div class="container">
     <div class="catalogue-categories">
       <div class="section-heading">
@@ -33,7 +35,7 @@ const categories = [
       </div>
       <div class="catalogue-grid">
         {categories.map((cat) => (
-          <article class="catalogue-card card">
+          <article class="catalogue-card paper-panel">
             <div class:list={["catalogue-card-media", { "is-photo": cat.photo }]}>
               <img src={cat.image} alt={cat.photo ? cat.name : ""} loading="lazy" width={cat.photo ? 1200 : 600} height={cat.photo ? 1200 : 600} />
             </div>
@@ -48,9 +50,9 @@ const categories = [
 
     <div class="catalogue-live" id="catalogue-live">
       <div class="section-heading catalogue-live-heading">
-        <p class="eyebrow">Products</p>
-        <h2>Browse the catalogue</h2>
-        <p>Search products, filter by category and availability, and check the latest listed prices.</p>
+        <p class="eyebrow">{locale === 'kn' ? 'ಉತ್ಪನ್ನಗಳು' : locale === 'hi' ? 'उत्पाद' : locale === 'mr' ? 'उत्पादने' : 'Products'}</p>
+        <h2>{locale === 'kn' ? 'ಕ್ಯಾಟಲಾಗ್ ಬ್ರೌಸ್ ಮಾಡಿ' : locale === 'hi' ? 'कैटलॉग देखें' : locale === 'mr' ? 'कॅटलॉग ब्राउझ करा' : 'Browse the catalogue'}</h2>
+        <p>{locale === 'kn' ? 'ಉತ್ಪನ್ನಗಳನ್ನು ಹುಡುಕಿ, ವರ್ಗ ಮತ್ತು ಲಭ್ಯತೆಯ ಮೂಲಕ ಫಿಲ್ಟರ್ ಮಾಡಿ, ಮತ್ತು ಇತ್ತೀಚಿನ ಪಟ್ಟಿಮಾಡಿದ ಬೆಲೆಗಳನ್ನು ನೋಡಿ.' : locale === 'hi' ? 'उत्पाद खोजें, श्रेणी और उपलब्धता के अनुसार फ़िल्टर करें, और नवीनतम सूचीबद्ध कीमतें देखें।' : locale === 'mr' ? 'उत्पादने शोधा, वर्ग आणि उपलब्धतेनुसार फिल्टर करा, आणि नवीनतम सूचीबद्ध किमती पहा.' : 'Search products, filter by category and availability, and check the latest listed prices.'}</p>
       </div>
 
       <!--
@@ -67,7 +69,7 @@ const categories = [
         aria-label="Product catalogue"
         data-locale={locale}
       >
-        <p class="catalogue-fallback">The product catalogue needs JavaScript. If it does not appear, please call or visit the store.</p>
+        <p class="catalogue-fallback">{locale === 'kn' ? 'ಉತ್ಪನ್ನ ಕ್ಯಾಟಲಾಗ್‌ಗೆ JavaScript ಬೇಕು. ಅದು ಕಾಣಿಸದಿದ್ದರೆ, ದಯವಿಟ್ಟು ಕರೆ ಮಾಡಿ ಅಥವಾ ಅಂಗಡಿಗೆ ಭೇಟಿ ನೀಡಿ.' : locale === 'hi' ? 'उत्पाद कैटलॉग के लिए JavaScript चाहिए। यदि यह दिखाई न दे, तो कृपया कॉल करें या दुकान पर आएँ।' : locale === 'mr' ? 'उत्पादन कॅटलॉगसाठी JavaScript आवश्यक आहे. तो दिसत नसेल, तर कृपया कॉल करा किंवा दुकानात या.' : 'The product catalogue needs JavaScript. If it does not appear, please call or visit the store.'}</p>
       </section>
       <noscript><style>.cms-root.is-loading{min-height:0}</style></noscript>
       <script is:inline type="module">
@@ -87,9 +89,12 @@ const categories = [
 
 <style>
   .catalogue-hero {
-    background: linear-gradient(180deg, #efe4cf 0%, var(--paper) 100%);
-    padding: 72px 0 32px;
-    border-bottom: 1px solid var(--line-soft);
+    position: relative;
+    background:
+      linear-gradient(180deg, #EBE1C9 0%, var(--bg-paper) 100%);
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--border-subtle);
+    overflow: clip;
   }
   .catalogue-hero-inner {
     max-width: 860px;
@@ -97,10 +102,12 @@ const categories = [
   .catalogue-lead {
     margin-top: 18px;
     font-size: 1.1rem;
-    color: var(--ink-soft);
-    max-width: 680px;
+    color: var(--text-secondary);
+    max-width: 700px;
     margin-bottom: 28px;
+    line-height: 1.85;
   }
+  .catalogue-main { padding-top: 56px; }
   .catalogue-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -108,23 +115,24 @@ const categories = [
   }
   .catalogue-card { overflow: hidden; }
   .catalogue-card-media {
-    background: #f3e8d5;
+    background: linear-gradient(180deg, #F6EFDF, #EFE5D2);
     aspect-ratio: 1;
     padding: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-bottom: 1px solid var(--border-subtle);
   }
   .catalogue-card-media img { width: 100%; height: 100%; object-fit: contain; }
   .catalogue-card-media.is-photo { padding: 0; }
   .catalogue-card-media.is-photo img { object-fit: cover; }
   .catalogue-card-body { padding: 20px 18px 22px; }
   .catalogue-card-body h3 { margin-bottom: 6px; font-size: 1.2rem; }
-  .catalogue-card-body p { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.65; }
-  .catalogue-live { margin-top: 48px; }
+  .catalogue-card-body p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; }
+  .catalogue-live { margin-top: 56px; padding-top: 8px; }
   .catalogue-live-heading { margin-bottom: 18px; }
   .cms-root.is-loading { min-height: 100vh; }
-  .catalogue-fallback { color: var(--ink-soft); margin: 0; padding: 16px 0; }
+  .catalogue-fallback { color: var(--text-secondary); margin: 0; padding: 16px 0; }
   @media (max-width: 1100px) {
     .catalogue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }

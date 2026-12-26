@@ -19,51 +19,61 @@ const socialLinks = [
 ].filter((s) => s.href);
 ---
 <footer class="site-footer">
+  <div class="footer-paper-edge" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <path d="M0,48 L0,18 C80,10 140,28 220,20 C300,12 360,4 440,14 C520,24 600,28 700,18 C800,8 900,2 1000,12 C1100,22 1180,30 1260,20 C1340,10 1400,14 1440,16 L1440,48 Z" fill="var(--bg-paper-warm)"/>
+    </svg>
+  </div>
   <div class="container footer-inner">
     <div class="footer-brand">
       <div class="footer-brand-lockup">
         <img class="footer-logo" src="/images/sbgs/logo.png" alt="Shree Bhoothnath General Stores logo" width="72" height="72" loading="lazy" decoding="async" />
-        <p class="footer-name">{m.footer.businessName}</p>
+        <div>
+          <p class="footer-name">{m.footer.businessName}</p>
+          <p class="footer-local">{m.footer.tagline}</p>
+        </div>
       </div>
-      <p class="footer-tagline">{m.footer.tagline}</p>
       <p class="footer-independent">{m.footer.independent}</p>
+      <p class="footer-note-small">{m.footer.disclaimer}</p>
     </div>
 
     <div class="footer-cols">
       <div class="footer-col">
         <p class="footer-label">{m.footer.contact}</p>
         <a class="footer-contact" href={`tel:${siteConfig.phone}`}>{siteConfig.phoneDisplay}</a>
-        <p class="footer-small">{m.footer.disclaimer}</p>
+        <p class="footer-label footer-label-spaced">{m.footer.directions}</p>
+        <a class="footer-link" href={siteConfig.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+          {m.visit.openMap} <span class="sr-only">(opens in new tab)</span>
+        </a>
       </div>
 
       <div class="footer-col">
-        <p class="footer-label">{m.footer.directions}</p>
-        <a href={siteConfig.googleMapsUrl} target="_blank" rel="noopener noreferrer">
-          {m.visit.openMap} <span class="sr-only">(opens in new tab)</span>
-        </a>
-        <p class="footer-label footer-label-spaced">{m.footer.social}</p>
+        <p class="footer-label">{m.footer.social}</p>
         {socialLinks.length > 0 ? (
           <ul class="footer-social">
             {socialLinks.map((s) => (
-              <li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span class="sr-only"> (opens in new tab)</span></a></li>
+              <li><a class="footer-link" href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span class="sr-only"> (opens in new tab)</span></a></li>
             ))}
           </ul>
         ) : (
-          <p class="footer-small">Links will be added here.</p>
+          <p class="footer-small">—</p>
         )}
-      </div>
-
-      <div class="footer-col">
-        <p class="footer-label">{m.footer.language}</p>
+        <p class="footer-label footer-label-spaced">{m.footer.language}</p>
         <ul class="footer-langs">
           {locales.map((l) => (
             <li>
-              <a href={switchLocalePath(currentPath, l.code)} aria-current={l.code === locale ? 'true' : undefined}>
+              <a class="footer-link" href={switchLocalePath(currentPath, l.code)} aria-current={l.code === locale ? 'true' : undefined}>
                 {l.nativeLabel}
               </a>
             </li>
           ))}
         </ul>
+      </div>
+
+      <div class="footer-col footer-col-place">
+        <p class="footer-label">Bhootnath</p>
+        <p class="footer-place">A quiet hill near Belagavi, Karnataka.</p>
+        <p class="footer-small">Visitor guide for nature, views, and a simple stop at the entrance.</p>
       </div>
     </div>
   </div>
@@ -75,45 +85,72 @@ const socialLinks = [
 
 <style>
   .site-footer {
-    background: #f1e7dc;
-    border-top: 1px solid var(--line);
+    position: relative;
+    background-color: #EDE1CE;
+    background-image:
+      linear-gradient(180deg, rgba(49,91,67,0.03), rgba(49,91,67,0)),
+      radial-gradient(rgba(102, 80, 68, 0.02) 0.7px, transparent 0.7px);
+    background-size: auto, 22px 22px;
+    border-top: 1px solid var(--border-default);
     padding: 56px 0 28px;
-    color: var(--ink-soft);
+    color: var(--text-secondary);
+    margin-top: 0;
   }
+  .footer-paper-edge {
+    position: absolute;
+    left: 0; right: 0; top: -28px;
+    height: 48px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .footer-paper-edge svg { width: 100%; height: 100%; display: block; }
   .footer-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
     gap: 48px;
     padding-bottom: 32px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid rgba(102, 80, 68, 0.18);
   }
   .footer-brand-lockup {
     display: flex;
     align-items: center;
     gap: 16px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
   .footer-logo {
-    width: 72px;
-    height: 72px;
+    width: 68px;
+    height: 68px;
     object-fit: contain;
     flex-shrink: 0;
+    background: rgba(255,253,249,0.7);
+    border-radius: 50%;
+    padding: 4px;
+    border: 1px solid rgba(102, 80, 68, 0.12);
   }
   .footer-name {
     font-family: var(--font-display);
-    font-size: 1.7rem;
-    color: var(--ink);
+    font-size: 1.55rem;
+    color: var(--text-primary);
     margin: 0;
+    line-height: 1.2;
   }
-  .footer-tagline {
-    margin-bottom: 16px;
-    max-width: 320px;
+  .footer-local {
+    margin-top: 4px;
+    font-size: 0.92rem;
+    color: var(--text-muted);
   }
   .footer-independent {
-    font-size: 0.92rem;
-    max-width: 360px;
-    color: var(--ink-muted);
+    font-size: 0.95rem;
+    max-width: 380px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .footer-note-small {
+    font-size: 0.84rem;
+    color: var(--text-muted);
     line-height: 1.7;
+    max-width: 380px;
   }
   .footer-cols {
     display: grid;
@@ -122,20 +159,32 @@ const socialLinks = [
   }
   .footer-label {
     font-weight: 700;
-    color: var(--ink);
+    color: var(--color-forest);
     margin-bottom: 12px;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   .footer-label-spaced { margin-top: 24px; }
   .footer-contact {
     display: inline-block;
-    margin-bottom: 16px;
+    margin-bottom: 4px;
     font-weight: 600;
+    color: var(--text-primary);
   }
+  .footer-link { color: var(--text-secondary); }
+  .footer-link:hover { color: var(--color-forest); }
   .footer-small {
-    font-size: 0.88rem;
-    line-height: 1.7;
-    color: var(--ink-muted);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+  .footer-place {
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    line-height: 1.4;
   }
   .footer-social, .footer-langs {
     list-style: none;
@@ -146,7 +195,7 @@ const socialLinks = [
     gap: 10px;
   }
   .footer-langs a[aria-current='true'] {
-    color: var(--ink);
+    color: var(--color-forest);
     font-weight: 700;
   }
   .footer-bottom {
@@ -154,8 +203,8 @@ const socialLinks = [
     justify-content: space-between;
     gap: 16px;
     padding-top: 22px;
-    font-size: 0.88rem;
-    color: var(--ink-muted);
+    font-size: 0.86rem;
+    color: var(--text-muted);
     flex-wrap: wrap;
   }
   @media (max-width: 900px) {
@@ -163,5 +212,6 @@ const socialLinks = [
   }
   @media (max-width: 640px) {
     .footer-cols { grid-template-columns: 1fr; gap: 28px; }
+    .footer-paper-edge { top: -20px; height: 36px; }
   }
 </style>

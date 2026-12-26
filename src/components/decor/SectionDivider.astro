@@ -1,0 +1,71 @@
+---
+interface Props {
+  variant?: 'paper-tear' | 'hills' | 'hills-soft' | 'ridge';
+  position?: 'top' | 'bottom';
+  fill?: string;
+  accent?: string;
+  class?: string;
+}
+const {
+  variant = 'paper-tear',
+  position = 'bottom',
+  fill = 'var(--bg-paper)',
+  accent = 'var(--color-sage)',
+  class: className = ''
+} = Astro.props;
+---
+<div class:list={['section-divider', `is-${position}`, `is-${variant}`, className]} aria-hidden="true">
+  {variant === 'paper-tear' && (
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <path d="M0,72 L0,32 L48,38 L96,26 L144,40 L192,24 L240,36 L288,20 L336,34 L384,22 L432,38 L480,18 L528,34 L576,24 L624,42 L672,20 L720,36 L768,22 L816,40 L864,18 L912,34 L960,26 L1008,42 L1056,22 L1104,38 L1152,20 L1200,36 L1248,24 L1296,40 L1344,28 L1392,38 L1440,30 L1440,72 Z" style={`fill:${fill}`} />
+      <path d="M0,36 L48,42 L96,30 L144,44 L192,28 L240,40 L288,24 L336,38 L384,26 L432,42 L480,22 L528,38 L576,28 L624,46 L672,24 L720,40 L768,26 L816,44 L864,22 L912,38 L960,30 L1008,46 L1056,26 L1104,42 L1152,24 L1200,40 L1248,28 L1296,44 L1344,32 L1392,42 L1440,34" fill="none" style={`stroke:${accent};stroke-opacity:0.35`} stroke-width="1.5" />
+    </svg>
+  )}
+  {variant === 'hills' && (
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <path d="M0,90 L0,56 C60,48 110,30 170,36 C240,44 290,18 360,24 C430,30 480,52 560,40 C640,28 700,10 780,18 C860,26 910,46 980,38 C1060,28 1120,8 1200,20 C1280,32 1340,44 1440,34 L1440,90 Z" style={`fill:${fill};fill-opacity:0.72`} />
+      <path d="M0,90 L0,68 C80,62 140,50 220,54 C300,58 360,38 440,42 C520,46 590,62 680,52 C760,42 830,30 920,36 C1010,42 1080,56 1160,48 C1240,40 1320,46 1440,52 L1440,90 Z" style={`fill:${fill}`} />
+      <path d="M0,68 C80,62 140,50 220,54 C300,58 360,38 440,42 C520,46 590,62 680,52 C760,42 830,30 920,36 C1010,42 1080,56 1160,48 C1240,40 1320,46 1440,52" fill="none" style={`stroke:${accent};stroke-opacity:0.28`} stroke-width="1.5" />
+    </svg>
+  )}
+  {variant === 'hills-soft' && (
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <path d="M0,80 L0,46 C120,34 200,54 320,42 C440,30 520,14 640,26 C760,38 840,54 960,40 C1080,26 1180,18 1280,30 C1360,40 1410,44 1440,42 L1440,80 Z" style={`fill:${fill}`} />
+      <path d="M860,52 C910,34 960,28 1015,36 C1070,44 1110,50 1160,46" fill="none" style={`stroke:${accent};stroke-opacity:0.22`} stroke-width="1.5" />
+    </svg>
+  )}
+  {variant === 'ridge' && (
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <path d="M0,64 L0,28 L120,36 L260,18 L380,34 L520,14 L660,32 L800,16 L940,34 L1080,20 L1220,36 L1360,24 L1440,30 L1440,64 Z" style={`fill:${fill}`} />
+    </svg>
+  )}
+</div>
+
+<style>
+  .section-divider {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+    line-height: 0;
+  }
+  .section-divider svg {
+    display: block;
+    width: 100%;
+    height: 72px;
+  }
+  .section-divider.is-hills svg,
+  .section-divider.is-hills-soft svg { height: 84px; }
+  .section-divider.is-ridge svg { height: 56px; }
+  .section-divider.is-bottom { bottom: -1px; }
+  .section-divider.is-top { top: -1px; transform: scaleY(-1); }
+  @media (max-width: 720px) {
+    .section-divider svg { height: 48px; }
+    .section-divider.is-hills svg,
+    .section-divider.is-hills-soft svg { height: 56px; }
+    .section-divider.is-ridge svg { height: 40px; }
+  }
+</style>

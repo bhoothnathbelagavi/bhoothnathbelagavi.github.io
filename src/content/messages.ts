@@ -281,11 +281,11 @@ export const messages: Record<Locale, Messages> = {
     social: {
       eyebrow: 'Stay connected',
       heading: 'Say hello',
-      body: 'Follow Shree Bhoothnath General Stores for updates and a friendly hello.',
+      body: 'For a quick question or a friendly hello before your visit, reach out to Shree Bhoothnath General Stores on WhatsApp.',
       instagram: 'Instagram',
       facebook: 'Facebook',
       whatsapp: 'WhatsApp',
-      note: 'Links open the business’s social media pages directly.'
+      note: 'Links open the business’s official messaging or social pages directly.'
     },
     footer: {
       businessName: 'Shree Bhoothnath General Stores',
@@ -450,11 +450,11 @@ export const messages: Record<Locale, Messages> = {
     social: {
       eyebrow: 'ಸಂಪರ್ಕದಲ್ಲಿರಿ',
       heading: 'ನಮಸ್ಕಾರ ಹೇಳಿ',
-      body: 'ನವೀಕರಣಗಳು ಮತ್ತು ಸ್ನೇಹಪರ ಸಂದೇಶಗಳಿಗಾಗಿ ಶ್ರೀ ಭೂತನಾಥ ಜನರಲ್ ಸ್ಟೋರ್ಸ್ ಅನ್ನು ಅನುಸರಿಸಿ.',
+      body: 'ನಿಮ್ಮ ಭೇಟಿಯ ಮೊದಲು ಸಣ್ಣ ಪ್ರಶ್ನೆ ಅಥವಾ ಸ್ನೇಹಪರ ಸಂದೇಶಕ್ಕಾಗಿ ಶ್ರೀ ಭೂತನಾಥ ಜನರಲ್ ಸ್ಟೋರ್ಸ್‌ಗೆ WhatsApp ನಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.',
       instagram: 'Instagram',
       facebook: 'Facebook',
       whatsapp: 'WhatsApp',
-      note: 'ಲಿಂಕ್‌ಗಳು ವ್ಯಾಪಾರದ ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮ ಪುಟಗಳನ್ನು ನೇರವಾಗಿ ತೆರೆಯುತ್ತವೆ.'
+      note: 'ಲಿಂಕ್‌ಗಳು ವ್ಯಾಪಾರದ ಅಧಿಕೃತ ಸಂದೇಶ ಅಥವಾ ಸಾಮಾಜಿಕ ಪುಟಗಳನ್ನು ನೇರವಾಗಿ ತೆರೆಯುತ್ತವೆ.'
     },
     footer: {
       businessName: 'ಶ್ರೀ ಭೂತನಾಥ ಜನರಲ್ ಸ್ಟೋರ್ಸ್',
@@ -619,11 +619,11 @@ export const messages: Record<Locale, Messages> = {
     social: {
       eyebrow: 'जुड़े रहें',
       heading: 'नमस्ते कहें',
-      body: 'अपडेट और दोस्ताना संदेशों के लिए श्री भूतनाथ जनरल स्टोर्स को फ़ॉलो करें।',
+      body: 'अपनी यात्रा से पहले किसी छोटे सवाल या दोस्ताना संदेश के लिए श्री भूतनाथ जनरल स्टोर्स से WhatsApp पर संपर्क करें।',
       instagram: 'Instagram',
       facebook: 'Facebook',
       whatsapp: 'WhatsApp',
-      note: 'लिंक सीधे व्यवसाय के सोशल मीडिया पेज खोलते हैं।'
+      note: 'लिंक सीधे व्यवसाय के आधिकारिक मैसेजिंग या सोशल पेज खोलते हैं।'
     },
     footer: {
       businessName: 'श्री भूतनाथ जनरल स्टोर्स',
@@ -788,11 +788,11 @@ export const messages: Record<Locale, Messages> = {
     social: {
       eyebrow: 'जोडलेले रहा',
       heading: 'नमस्कार म्हणा',
-      body: 'अपडेट्स आणि मैत्रीपूर्ण संदेशांसाठी श्री भूतनाथ जनरल स्टोअर्सला फॉलो करा.',
+      body: 'तुमच्या भेटीपूर्वी छोट्या प्रश्नासाठी किंवा मैत्रीपूर्ण संदेशासाठी श्री भूतनाथ जनरल स्टोअर्सशी WhatsApp वर संपर्क करा.',
       instagram: 'Instagram',
       facebook: 'Facebook',
       whatsapp: 'WhatsApp',
-      note: 'लिंक्स थेट व्यवसायाच्या सोशल मीडिया पेज उघडतात.'
+      note: 'लिंक्स थेट व्यवसायाचे अधिकृत मेसेजिंग किंवा सोशल पेज उघडतात.'
     },
     footer: {
       businessName: 'श्री भूतनाथ जनरल स्टोअर्स',

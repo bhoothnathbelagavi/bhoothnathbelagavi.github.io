@@ -1,6 +1,7 @@
 ---
 import { getMessages } from '@/content/messages';
 import type { Locale } from '@/types/content';
+import SectionDivider from '@/components/decor/SectionDivider.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const m = getMessages(locale);
@@ -11,21 +12,24 @@ const cards = [
   { title: m.discover.goldenTitle, body: m.discover.goldenBody, image: '/images/bhootnath/couple-sunset.jpg', alt: m.discover.goldenTitle, placeholder: false }
 ];
 ---
-<section class="section section-warm" id="explore">
+<section class="section section-warm discover" id="explore">
   <div class="container">
-    <div class="section-heading">
+    <div class="section-heading discover-heading">
       <p class="eyebrow">{m.discover.eyebrow}</p>
       <h2>{m.discover.heading}</h2>
       <p>{m.discover.intro}</p>
     </div>
     <div class="discover-grid">
-      {cards.map((card) => (
-        <article class="discover-card card">
+      {cards.map((card, index) => (
+        <article class:list={['discover-card', { 'is-featured': index === 0 }]}>
           <div class="discover-media">
-            <img src={card.image} alt={card.alt} loading="lazy" width="1600" height="1200" />
+            <div class="discover-photo">
+              <img src={card.image} alt={card.alt} loading="lazy" width="1600" height="1200" />
+            </div>
             {card.placeholder && <span class="photo-badge">{m.common.placeholderImage}</span>}
           </div>
           <div class="discover-body">
+            <p class="discover-index" aria-hidden="true">0{index + 1}</p>
             <h3>{card.title}</h3>
             <p>{card.body}</p>
           </div>
@@ -37,56 +41,83 @@ const cards = [
       {locale === 'kn' ? 'ವಿಶ್ರಾಂತಿ, ಅನ್ವೇಷಣೆ ಮತ್ತು ಛಾಯಾಗ್ರಹಣ — ನಿಮ್ಮ ಸ್ವಂತ ಗತಿಯಲ್ಲಿ.' : locale === 'hi' ? 'आराम, खोज और फ़ोटोग्राफ़ी — अपनी रफ़्तार से।' : locale === 'mr' ? 'विश्रांती, शोध आणि फोटोग्राफी — तुमच्या स्वतःच्या वेगाने.' : 'Relaxation, exploration, and photography — at your own pace.'}
     </p>
   </div>
+  <SectionDivider variant="paper-tear" position="bottom" fill="var(--bg-paper)" accent="var(--color-ochre)" />
 </section>
 
 <style>
+  .discover {
+    overflow: clip;
+    padding-bottom: calc(var(--space-9) + 24px);
+  }
   .discover-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
+    gap: 28px;
   }
   .discover-card {
-    overflow: hidden;
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
   .discover-media {
     position: relative;
+    padding: 10px;
+    background: linear-gradient(180deg, #FFFDF9, #F6EFE2);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-paper);
+    border-radius: 4px;
+  }
+  .discover-photo {
     aspect-ratio: 4 / 3;
-    background: #ddd0b8;
     overflow: hidden;
+    background: #D8CBB6;
   }
   .discover-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    filter: saturate(0.88) contrast(1.02) sepia(0.08) brightness(0.98);
+    transition: transform 500ms ease, filter 500ms ease;
+  }
+  .discover-card:hover .discover-media img {
+    transform: scale(1.02);
+    filter: saturate(0.96) contrast(1.02) sepia(0.04) brightness(1);
   }
   .photo-badge {
     position: absolute;
-    left: 12px;
-    bottom: 12px;
-    background: rgba(59, 47, 42, 0.62);
-    color: #fff8ef;
+    left: 18px;
+    bottom: 18px;
+    background: rgba(46, 42, 36, 0.58);
+    color: #FFF9F1;
     font-size: 0.72rem;
     padding: 6px 10px;
     border-radius: 999px;
   }
   .discover-body {
-    padding: 22px 20px 24px;
+    padding: 18px 4px 0;
+  }
+  .discover-index {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-terracotta);
+    margin-bottom: 8px;
+    font-family: var(--font-body);
   }
   .discover-body h3 {
     margin-bottom: 10px;
-    color: var(--ink);
+    color: var(--text-primary);
+    font-size: 1.35rem;
   }
   .discover-body p {
-    color: var(--ink-soft);
+    color: var(--text-secondary);
     font-size: 0.96rem;
     line-height: 1.75;
   }
   .discover-note {
-    margin-top: 28px;
-    color: var(--ink-muted);
+    margin-top: 36px;
+    color: var(--text-muted);
     font-size: 0.95rem;
     display: flex;
     align-items: flex-start;
@@ -95,15 +126,16 @@ const cards = [
   .discover-note-dot {
     width: 8px;
     height: 8px;
-    background: var(--terracotta);
+    background: var(--color-ochre);
     border-radius: 50%;
-    margin-top: 0.5em;
+    margin-top: 0.55em;
     flex-shrink: 0;
   }
   @media (max-width: 1100px) {
-    .discover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .discover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
   }
   @media (max-width: 640px) {
     .discover-grid { grid-template-columns: 1fr; }
+    .discover-media { padding: 8px; }
   }
 </style>
